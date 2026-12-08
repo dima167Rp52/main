@@ -3,17 +3,14 @@ import sys
 import os
 import zipfile
 import subprocess
-import csv
 import re
 import time
-import ctypes
-from ctypes import wintypes
 from pathlib import Path
 
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout,
     QHBoxLayout, QLabel, QPushButton, QFileDialog,
-    QListWidget, QFrame, QMessageBox, QTabWidget
+    QListWidget, QFrame, QMessageBox
 )
 from PySide6.QtCore import Qt, QThread, Signal, QTimer
 from PySide6.QtGui import QFont
@@ -23,105 +20,6 @@ SDK = Path(r"C:\Users\Home\AppData\Local\Android\Sdk")
 ADB = SDK / "platform-tools" / "adb.exe"
 AVD_NAME = "DimaDroid"
 
-
-# Встраивание окна Android Emulator в область Qt.
-user32 = ctypes.windll.user32
-GWL_STYLE = -16
-WS_CHILD = 0x40000000
-WS_VISIBLE = 0x10000000
-WS_POPUP = 0x80000000
-WS_CAPTION = 0x00C00000
-WS_THICKFRAME = 0x00040000
-WS_MINIMIZEBOX = 0x00020000
-WS_MAXIMIZEBOX = 0x00010000
-WS_SYSMENU = 0x00080000
-SWP_NOZORDER = 0x0004
-SWP_FRAMECHANGED = 0x0020
-
-# Явно задаём типы WinAPI, чтобы HWND не обрезался в 64-битной Windows.
-user32.IsWindow.argtypes = [wintypes.HWND]
-user32.IsWindow.restype = wintypes.BOOL
-user32.IsWindowVisible.argtypes = [wintypes.HWND]
-user32.IsWindowVisible.restype = wintypes.BOOL
-user32.GetWindowTextLengthW.argtypes = [wintypes.HWND]
-user32.GetWindowTextLengthW.restype = ctypes.c_int
-user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
-user32.GetWindowTextW.restype = ctypes.c_int
-user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
-user32.GetWindowThreadProcessId.restype = wintypes.DWORD
-user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
-user32.ShowWindow.restype = wintypes.BOOL
-SW_RESTORE = 9
-user32.SetParent.argtypes = [wintypes.HWND, wintypes.HWND]
-user32.SetParent.restype = wintypes.HWND
-user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
-user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t]
-user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.SetWindowPos.argtypes = [
-    wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int,
-    ctypes.c_int, ctypes.c_int, wintypes.UINT
-]
-user32.SetWindowPos.restype = wintypes.BOOL
-
-
-def find_emulator_window(app_hwnd=None):
-    # Ищем окно по PID настоящих процессов Android Emulator/QEMU,
-    # а не по заголовку: он зависит от версии эмулятора.
-    process_ids = set()
-    try:
-        result = subprocess.run(
-            ["tasklist", "/FO", "CSV", "/NH"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-            creationflags=subprocess.CREATE_NO_WINDOW
-        )
-        for row in csv.reader(result.stdout.splitlines()):
-            if len(row) >= 2 and row[0].lower() in (
-                "emulator.exe",
-                "qemu-system-x86_64.exe"
-            ):
-                try:
-                    process_ids.add(int(row[1].replace(",", "")))
-                except ValueError:
-                    pass
-    except Exception:
-        return None
-
-    if not process_ids:
-        return None
-
-    found = []
-
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
-    def callback(hwnd, _):
-        if app_hwnd and int(hwnd) == app_hwnd:
-            return True
-        if not user32.IsWindowVisible(hwnd):
-            return True
-
-        owner_pid = wintypes.DWORD()
-        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner_pid))
-        if owner_pid.value not in process_ids:
-            return True
-
-        length = user32.GetWindowTextLengthW(hwnd)
-        title = ctypes.create_unicode_buffer(max(1, length + 1))
-        if length:
-            user32.GetWindowTextW(hwnd, title, length + 1)
-
-        # Предпочитаем окно с заголовком, но принимаем и пустой заголовок:
-        # некоторые версии Android Emulator именно так создают окно QEMU.
-        priority = 0 if title.value.strip() else 1
-        found.append((priority, int(hwnd)))
-        return True
-
-    user32.EnumWindows(callback, 0)
-    if not found:
-        return None
-    found.sort(key=lambda item: item[0])
-    return found[0][1]
 
 def find_aapt():
     build_tools = SDK / "build-tools"
@@ -301,11 +199,6 @@ class DimaDroid(QMainWindow):
         self.device_serial = None
         self.worker = None
         self.pending_apk_path = None
-        self.emulator_hwnd = None
-        self.embed_attempts = 0
-        self.embed_timer = QTimer(self)
-        self.embed_timer.setInterval(500)
-        self.embed_timer.timeout.connect(self.try_embed_emulator)
 
         self.setStyleSheet("""
             QMainWindow, QWidget {
@@ -369,129 +262,114 @@ class DimaDroid(QMainWindow):
 
         logo = QLabel("📱 DimaDroid")
         logo.setFont(QFont("Segoe UI", 19, QFont.Bold))
+
         side.addWidget(logo)
         side.addSpacing(35)
 
         self.home_btn = QPushButton("⌂   Главная")
         self.apps_btn = QPushButton("▣   Приложения")
         self.settings_btn = QPushButton("⚙   Настройки")
+
         side.addWidget(self.home_btn)
         side.addWidget(self.apps_btn)
         side.addWidget(self.settings_btn)
+
         side.addStretch()
 
         version = QLabel("DimaDroid v0.3.0")
         version.setStyleSheet("color: #778394;")
         side.addWidget(version)
+
         main.addWidget(sidebar)
 
-        self.tabs = QTabWidget()
-        self.tabs.setDocumentMode(True)
-        self.tabs.setStyleSheet("""
-            QTabWidget::pane {
-                border: 0;
-                background: #101319;
-            }
-            QTabBar::tab {
-                background: #171c24;
-                color: #aeb8c6;
-                padding: 11px 22px;
-                margin-right: 5px;
-                border-top-left-radius: 8px;
-                border-top-right-radius: 8px;
-            }
-            QTabBar::tab:selected {
-                background: #252d39;
-                color: white;
-            }
-        """)
-        main.addWidget(self.tabs, 1)
-
-        # Вкладка с управлением APK.
-        home_tab = QWidget()
-        layout = QVBoxLayout(home_tab)
+        content = QWidget()
+        layout = QVBoxLayout(content)
         layout.setContentsMargins(30, 25, 30, 25)
         layout.setSpacing(18)
 
-        title = QLabel("DimaDroid")
+        title = QLabel("Android Emulator")
         title.setFont(QFont("Segoe UI", 25, QFont.Bold))
         layout.addWidget(title)
 
-        subtitle = QLabel("Локальный запуск Android-приложений")
+        subtitle = QLabel(
+            "Локальный запуск Android-приложений"
+        )
         subtitle.setStyleSheet("color: #8995a5;")
         layout.addWidget(subtitle)
 
-        self.connect_btn = QPushButton("↻   Запустить / подключить Android")
+        screen = QFrame()
+        screen.setStyleSheet("""
+            QFrame {
+                background: #090c11;
+                border: 1px solid #303846;
+                border-radius: 15px;
+            }
+        """)
+        screen.setMinimumHeight(330)
+
+        screen_layout = QVBoxLayout(screen)
+        screen_layout.setAlignment(Qt.AlignCenter)
+
+        phone = QLabel("📱")
+        phone.setFont(QFont("Segoe UI", 55))
+        phone.setAlignment(Qt.AlignCenter)
+
+        self.screen_status = QLabel("Эмулятор не запущен")
+        self.screen_status.setFont(
+            QFont("Segoe UI", 16, QFont.Bold)
+        )
+        self.screen_status.setAlignment(Qt.AlignCenter)
+
+        self.connection_info = QLabel(
+            "Нажми кнопку подключения"
+        )
+        self.connection_info.setStyleSheet("color: #8490a0;")
+        self.connection_info.setAlignment(Qt.AlignCenter)
+
+        screen_layout.addWidget(phone)
+        screen_layout.addWidget(self.screen_status)
+        screen_layout.addWidget(self.connection_info)
+
+        layout.addWidget(screen, 1)
+
+        connection_buttons = QHBoxLayout()
+
+        self.connect_btn = QPushButton(
+            "↻   Запустить / подключить Android"
+        )
         self.connect_btn.clicked.connect(self.check_adb)
-        layout.addWidget(self.connect_btn)
+
+        connection_buttons.addWidget(self.connect_btn)
+        layout.addLayout(connection_buttons)
 
         apk_title = QLabel("Мои APK")
         apk_title.setFont(QFont("Segoe UI", 17, QFont.Bold))
         layout.addWidget(apk_title)
 
         self.apk_list = QListWidget()
-        self.apk_list.setMaximumHeight(180)
-        self.apk_list.currentRowChanged.connect(self.update_launch_button)
+        self.apk_list.setMaximumHeight(115)
+        self.apk_list.currentRowChanged.connect(
+            self.update_launch_button
+        )
         layout.addWidget(self.apk_list)
 
         buttons = QHBoxLayout()
+
         upload = QPushButton("+   Добавить APK")
         upload.setObjectName("primary")
         upload.clicked.connect(self.add_apk)
 
-        self.launch = QPushButton("▶   Установить и запустить")
+        self.launch = QPushButton(
+            "▶   Установить и запустить"
+        )
         self.launch.setEnabled(False)
         self.launch.clicked.connect(self.install_and_launch)
+
         buttons.addWidget(upload)
         buttons.addWidget(self.launch)
         layout.addLayout(buttons)
-        layout.addStretch()
 
-        self.tabs.addTab(home_tab, "Главная")
-
-        # Отдельная вкладка для полноценного окна эмулятора.
-        android_tab = QWidget()
-        android_layout = QVBoxLayout(android_tab)
-        android_layout.setContentsMargins(18, 18, 18, 18)
-        android_layout.setSpacing(10)
-
-        android_header = QLabel("Android — эмулятор")
-        android_header.setFont(QFont("Segoe UI", 20, QFont.Bold))
-        android_layout.addWidget(android_header)
-
-        self.screen_status = QLabel("Эмулятор не запущен")
-        self.screen_status.setFont(QFont("Segoe UI", 12, QFont.Bold))
-        self.connection_info = QLabel("Нажми «Запустить / подключить Android» на вкладке «Главная»")
-        self.connection_info.setStyleSheet("color: #8490a0;")
-        android_layout.addWidget(self.screen_status)
-        android_layout.addWidget(self.connection_info)
-
-        self.screen_container = QFrame()
-        self.screen_container.setObjectName("emulatorHost")
-        self.screen_container.setStyleSheet("""
-            QFrame#emulatorHost {
-                background: #090c11;
-                border: 1px solid #303846;
-                border-radius: 10px;
-            }
-        """)
-        self.screen_container.setMinimumSize(500, 350)
-        self.screen_container.setAttribute(Qt.WA_NativeWindow, True)
-        host_layout = QVBoxLayout(self.screen_container)
-        host_layout.setContentsMargins(0, 0, 0, 0)
-
-        phone = QLabel("📱")
-        phone.setFont(QFont("Segoe UI", 48))
-        phone.setAlignment(Qt.AlignCenter)
-        host_layout.addWidget(phone)
-        self.placeholder_widgets = [phone]
-
-        android_layout.addWidget(self.screen_container, 1)
-        self.tabs.addTab(android_tab, "Android")
-
-        self.home_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(0))
-        self.apps_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(0))
-        self.settings_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
+        main.addWidget(content)
 
     def run_adb(self, arguments, timeout=30):
         if not ADB.exists():
@@ -554,88 +432,11 @@ class DimaDroid(QMainWindow):
 
         self.connect_btn.setEnabled(True)
         self.update_launch_button()
-        self.tabs.setCurrentIndex(1)
-        self.start_embedding()
 
         if self.pending_apk_path:
             apk_path = self.pending_apk_path
             self.pending_apk_path = None
             QTimer.singleShot(300, lambda p=apk_path: self.install_apk(p))
-
-    def start_embedding(self):
-        self.emulator_hwnd = None
-        self.embed_attempts = 0
-        self.screen_status.setText("Подключаем экран Android...")
-        self.connection_info.setText("Ищем окно эмулятора")
-        self.embed_timer.start()
-
-    def try_embed_emulator(self):
-        if self.emulator_hwnd and user32.IsWindow(self.emulator_hwnd):
-            self.resize_embedded_window()
-            self.embed_timer.stop()
-            return
-
-        # Исключаем собственное окно приложения из поиска эмулятора.
-        hwnd = find_emulator_window(int(self.winId()))
-        self.embed_attempts += 1
-
-        if hwnd:
-            try:
-                parent_hwnd = int(self.screen_container.winId())
-
-                user32.SetParent(hwnd, parent_hwnd)
-                user32.ShowWindow(hwnd, SW_RESTORE)
-
-                get_style = user32.GetWindowLongPtrW
-                set_style = user32.SetWindowLongPtrW
-                style = get_style(hwnd, GWL_STYLE)
-
-                style = (style | WS_CHILD | WS_VISIBLE) & ~(
-                    WS_POPUP | WS_CAPTION | WS_THICKFRAME
-                    | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU
-                )
-                set_style(hwnd, GWL_STYLE, style)
-
-                self.emulator_hwnd = hwnd
-
-                for widget in self.placeholder_widgets:
-                    widget.hide()
-
-                self.resize_embedded_window()
-                self.embed_timer.stop()
-                self.screen_status.setText("Android встроен")
-                self.connection_info.setText("Эмулятор работает внутри DimaDroid")
-            except Exception as error:
-                self.embed_timer.stop()
-                self.screen_status.setText("Не удалось встроить Android")
-                self.connection_info.setText(str(error))
-            return
-
-        if self.embed_attempts >= 40:
-            self.embed_timer.stop()
-            self.screen_status.setText("Окно эмулятора не найдено")
-            self.connection_info.setText(
-                "Android работает, но его окно не удалось встроить."
-            )
-
-    def resize_embedded_window(self):
-        if not self.emulator_hwnd or not user32.IsWindow(self.emulator_hwnd):
-            return
-
-        rect = self.screen_container.rect()
-        user32.SetWindowPos(
-            self.emulator_hwnd,
-            0,
-            1,
-            1,
-            max(1, rect.width() - 2),
-            max(1, rect.height() - 2),
-            SWP_NOZORDER | SWP_FRAMECHANGED
-        )
-
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        self.resize_embedded_window()
 
     def on_worker_error(self, error):
         self.device_serial = None
