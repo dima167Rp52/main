@@ -5,6 +5,8 @@ import zipfile
 import subprocess
 import re
 import time
+import ctypes
+from ctypes import wintypes
 from pathlib import Path
 
 from PySide6.QtWidgets import (
@@ -19,6 +21,46 @@ from PySide6.QtGui import QFont
 SDK = Path(r"C:\Users\Home\AppData\Local\Android\Sdk")
 ADB = SDK / "platform-tools" / "adb.exe"
 AVD_NAME = "DimaDroid"
+
+
+# Встраивание окна Android Emulator в область Qt.
+user32 = ctypes.windll.user32
+GWL_STYLE = -16
+WS_CHILD = 0x40000000
+WS_VISIBLE = 0x10000000
+WS_POPUP = 0x80000000
+WS_CAPTION = 0x00C00000
+WS_THICKFRAME = 0x00040000
+WS_MINIMIZEBOX = 0x00020000
+WS_MAXIMIZEBOX = 0x00010000
+WS_SYSMENU = 0x00080000
+SWP_NOZORDER = 0x0004
+SWP_FRAMECHANGED = 0x0020
+
+
+def find_emulator_window():
+    found = []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def callback(hwnd, _):
+        if not user32.IsWindowVisible(hwnd):
+            return True
+
+        length = user32.GetWindowTextLengthW(hwnd)
+        if length <= 0:
+            return True
+
+        title = ctypes.create_unicode_buffer(length + 1)
+        user32.GetWindowTextW(hwnd, title, length + 1)
+
+        if "Android Emulator" in title.value or title.value == "DimaDroid":
+            found.append(hwnd)
+            return False
+
+        return True
+
+    user32.EnumWindows(callback, 0)
+    return found[0] if found else None
 
 
 def find_aapt():
@@ -199,6 +241,11 @@ class DimaDroid(QMainWindow):
         self.device_serial = None
         self.worker = None
         self.pending_apk_path = None
+        self.emulator_hwnd = None
+        self.embed_attempts = 0
+        self.embed_timer = QTimer(self)
+        self.embed_timer.setInterval(500)
+        self.embed_timer.timeout.connect(self.try_embed_emulator)
 
         self.setStyleSheet("""
             QMainWindow, QWidget {
@@ -326,6 +373,9 @@ class DimaDroid(QMainWindow):
         self.connection_info.setStyleSheet("color: #8490a0;")
         self.connection_info.setAlignment(Qt.AlignCenter)
 
+        self.screen_container = screen
+        self.placeholder_widgets = [phone, self.screen_status, self.connection_info]
+
         screen_layout.addWidget(phone)
         screen_layout.addWidget(self.screen_status)
         screen_layout.addWidget(self.connection_info)
@@ -432,11 +482,85 @@ class DimaDroid(QMainWindow):
 
         self.connect_btn.setEnabled(True)
         self.update_launch_button()
+        self.start_embedding()
 
         if self.pending_apk_path:
             apk_path = self.pending_apk_path
             self.pending_apk_path = None
             QTimer.singleShot(300, lambda p=apk_path: self.install_apk(p))
+
+    def start_embedding(self):
+        self.emulator_hwnd = None
+        self.embed_attempts = 0
+        self.screen_status.setText("Подключаем экран Android...")
+        self.connection_info.setText("Ищем окно эмулятора")
+        self.embed_timer.start()
+
+    def try_embed_emulator(self):
+        if self.emulator_hwnd and user32.IsWindow(self.emulator_hwnd):
+            self.resize_embedded_window()
+            self.embed_timer.stop()
+            return
+
+        hwnd = find_emulator_window()
+        self.embed_attempts += 1
+
+        if hwnd:
+            try:
+                parent_hwnd = int(self.screen_container.winId())
+
+                user32.SetParent(hwnd, parent_hwnd)
+
+                get_style = user32.GetWindowLongPtrW
+                set_style = user32.SetWindowLongPtrW
+                style = get_style(hwnd, GWL_STYLE)
+
+                style = (style | WS_CHILD | WS_VISIBLE) & ~(
+                    WS_POPUP | WS_CAPTION | WS_THICKFRAME
+                    | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU
+                )
+                set_style(hwnd, GWL_STYLE, style)
+
+                self.emulator_hwnd = hwnd
+
+                for widget in self.placeholder_widgets:
+                    widget.hide()
+
+                self.resize_embedded_window()
+                self.embed_timer.stop()
+                self.screen_status.setText("Android встроен")
+                self.connection_info.setText("Эмулятор работает внутри DimaDroid")
+            except Exception as error:
+                self.embed_timer.stop()
+                self.screen_status.setText("Не удалось встроить Android")
+                self.connection_info.setText(str(error))
+            return
+
+        if self.embed_attempts >= 40:
+            self.embed_timer.stop()
+            self.screen_status.setText("Окно эмулятора не найдено")
+            self.connection_info.setText(
+                "Android работает, но его окно не удалось встроить."
+            )
+
+    def resize_embedded_window(self):
+        if not self.emulator_hwnd or not user32.IsWindow(self.emulator_hwnd):
+            return
+
+        rect = self.screen_container.rect()
+        user32.SetWindowPos(
+            self.emulator_hwnd,
+            0,
+            1,
+            1,
+            max(1, rect.width() - 2),
+            max(1, rect.height() - 2),
+            SWP_NOZORDER | SWP_FRAMECHANGED
+        )
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.resize_embedded_window()
 
     def on_worker_error(self, error):
         self.device_serial = None
