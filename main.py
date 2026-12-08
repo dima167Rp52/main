@@ -59,11 +59,15 @@ user32.SetWindowPos.argtypes = [
 user32.SetWindowPos.restype = wintypes.BOOL
 
 
-def find_emulator_window():
+def find_emulator_window(app_hwnd=None):
     found = []
 
     @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     def callback(hwnd, _):
+        # Никогда не разрешаем встроить главное окно DimaDroid в его же вкладку.
+        if app_hwnd and hwnd == app_hwnd:
+            return True
+
         if not user32.IsWindowVisible(hwnd):
             return True
 
@@ -73,10 +77,11 @@ def find_emulator_window():
 
         title = ctypes.create_unicode_buffer(length + 1)
         user32.GetWindowTextW(hwnd, title, length + 1)
+        window_title = title.value.strip()
 
-        # Не ищем окно по имени AVD "DimaDroid": так можно случайно
-        # выбрать главное окно самого приложения и встроить его в себя.
-        if "Android Emulator" in title.value:
+        # В разных версиях Android Emulator заголовок бывает как
+        # "Android Emulator", так и просто именем AVD ("DimaDroid").
+        if "Android Emulator" in window_title or window_title == AVD_NAME:
             found.append(hwnd)
             return False
 
@@ -538,7 +543,8 @@ class DimaDroid(QMainWindow):
             self.embed_timer.stop()
             return
 
-        hwnd = find_emulator_window()
+        # Исключаем собственное окно приложения из поиска эмулятора.
+        hwnd = find_emulator_window(int(self.winId()))
         self.embed_attempts += 1
 
         if hwnd:
