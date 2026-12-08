@@ -437,6 +437,7 @@ class DimaDroid(QMainWindow):
             }
         """)
         self.screen_container.setMinimumSize(500, 350)
+        self.screen_container.setAttribute(Qt.WA_NativeWindow, True)
         host_layout = QVBoxLayout(self.screen_container)
         host_layout.setContentsMargins(0, 0, 0, 0)
 
@@ -514,6 +515,7 @@ class DimaDroid(QMainWindow):
 
         self.connect_btn.setEnabled(True)
         self.update_launch_button()
+        self.tabs.setCurrentIndex(1)
         self.start_embedding()
 
         if self.pending_apk_path:
