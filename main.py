@@ -4,6 +4,7 @@ import os
 import zipfile
 import subprocess
 import re
+import time
 from pathlib import Path
 
 from PySide6.QtWidgets import (
@@ -11,15 +12,13 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QPushButton, QFileDialog,
     QListWidget, QFrame, QMessageBox
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QFont
 
 
-SDK = Path(
-    r"C:\Users\Home\AppData\Local\Android\Sdk"
-)
-
+SDK = Path(r"C:\Users\Home\AppData\Local\Android\Sdk")
 ADB = SDK / "platform-tools" / "adb.exe"
+AVD_NAME = "DimaDroid"
 
 
 def find_aapt():
@@ -42,6 +41,151 @@ def find_aapt():
     return None
 
 
+def find_emulator():
+    candidates = [
+        SDK / "emulator" / "emulator.exe",
+        SDK / "tools" / "emulator.exe"
+    ]
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+
+    return None
+
+
+class EmulatorWorker(QThread):
+    status = Signal(str, str)
+    finished_ok = Signal(str)
+    failed = Signal(str)
+
+    def run(self):
+        try:
+            if not ADB.exists():
+                raise FileNotFoundError(
+                    f"Не найден adb.exe:\n{ADB}"
+                )
+
+            emulator = find_emulator()
+
+            if not emulator:
+                raise FileNotFoundError(
+                    "Не найден emulator.exe.\n"
+                    "Проверь установку Android Emulator в SDK Manager."
+                )
+
+            self.status.emit(
+                "Проверка эмулятора...",
+                "Проверяем запущенные устройства"
+            )
+
+            subprocess.run(
+                [str(ADB), "start-server"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                creationflags=subprocess.CREATE_NO_WINDOW
+            )
+
+            devices_result = subprocess.run(
+                [str(ADB), "devices"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                creationflags=subprocess.CREATE_NO_WINDOW
+            )
+
+            serial = None
+
+            for line in devices_result.stdout.splitlines():
+                parts = line.split()
+
+                if (
+                    len(parts) >= 2
+                    and parts[1] == "device"
+                    and parts[0].startswith("emulator-")
+                ):
+                    serial = parts[0]
+                    break
+
+            if serial is None:
+                self.status.emit(
+                    "Запуск Android...",
+                    f"Открываем виртуальный телефон {AVD_NAME}"
+                )
+
+                subprocess.Popen(
+                    [
+                        str(emulator),
+                        "-avd",
+                        AVD_NAME
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=subprocess.CREATE_NO_WINDOW
+                )
+
+                self.status.emit(
+                    "Загрузка Android...",
+                    "Первый запуск может занять несколько минут"
+                )
+
+            else:
+                self.status.emit(
+                    "Эмулятор уже открыт",
+                    f"Устройство: {serial}"
+                )
+
+            deadline = time.time() + 300
+            serial = None
+
+            while time.time() < deadline:
+                devices_result = subprocess.run(
+                    [str(ADB), "devices"],
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    creationflags=subprocess.CREATE_NO_WINDOW
+                )
+
+                for line in devices_result.stdout.splitlines():
+                    parts = line.split()
+
+                    if (
+                        len(parts) >= 2
+                        and parts[1] == "device"
+                        and parts[0].startswith("emulator-")
+                    ):
+                        serial = parts[0]
+                        break
+
+                if serial:
+                    boot_result = subprocess.run(
+                        [
+                            str(ADB), "-s", serial,
+                            "shell", "getprop", "sys.boot_completed"
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=15,
+                        creationflags=subprocess.CREATE_NO_WINDOW
+                    )
+
+                    if boot_result.stdout.strip() == "1":
+                        self.finished_ok.emit(serial)
+                        return
+
+                time.sleep(3)
+
+            raise TimeoutError(
+                "Android не загрузился за 5 минут.\n"
+                "Проверь окно эмулятора."
+            )
+
+        except Exception as error:
+            self.failed.emit(str(error))
+
+
 class DimaDroid(QMainWindow):
 
     def __init__(self):
@@ -53,6 +197,7 @@ class DimaDroid(QMainWindow):
 
         self.apk_files = []
         self.device_serial = None
+        self.worker = None
 
         self.setStyleSheet("""
             QMainWindow, QWidget {
@@ -99,18 +244,13 @@ class DimaDroid(QMainWindow):
 
         self.build_ui()
 
-        self.check_adb()
-
     def build_ui(self):
-
         central = QWidget()
         self.setCentralWidget(central)
 
         main = QHBoxLayout(central)
         main.setContentsMargins(0, 0, 0, 0)
         main.setSpacing(0)
-
-        # SIDEBAR
 
         sidebar = QFrame()
         sidebar.setObjectName("sidebar")
@@ -120,9 +260,7 @@ class DimaDroid(QMainWindow):
         side.setContentsMargins(18, 25, 18, 20)
 
         logo = QLabel("📱 DimaDroid")
-        logo.setFont(
-            QFont("Segoe UI", 19, QFont.Bold)
-        )
+        logo.setFont(QFont("Segoe UI", 19, QFont.Bold))
 
         side.addWidget(logo)
         side.addSpacing(35)
@@ -137,39 +275,28 @@ class DimaDroid(QMainWindow):
 
         side.addStretch()
 
-        version = QLabel("DimaDroid v0.2.0")
+        version = QLabel("DimaDroid v0.3.0")
         version.setStyleSheet("color: #778394;")
-
         side.addWidget(version)
 
         main.addWidget(sidebar)
 
-        # CONTENT
-
         content = QWidget()
-
         layout = QVBoxLayout(content)
         layout.setContentsMargins(30, 25, 30, 25)
         layout.setSpacing(18)
 
         title = QLabel("Android Emulator")
-        title.setFont(
-            QFont("Segoe UI", 25, QFont.Bold)
-        )
-
+        title.setFont(QFont("Segoe UI", 25, QFont.Bold))
         layout.addWidget(title)
 
         subtitle = QLabel(
             "Локальный запуск Android-приложений"
         )
-
         subtitle.setStyleSheet("color: #8995a5;")
         layout.addWidget(subtitle)
 
-        # EMULATOR SCREEN
-
         screen = QFrame()
-
         screen.setStyleSheet("""
             QFrame {
                 background: #090c11;
@@ -177,7 +304,6 @@ class DimaDroid(QMainWindow):
                 border-radius: 15px;
             }
         """)
-
         screen.setMinimumHeight(330)
 
         screen_layout = QVBoxLayout(screen)
@@ -187,29 +313,17 @@ class DimaDroid(QMainWindow):
         phone.setFont(QFont("Segoe UI", 55))
         phone.setAlignment(Qt.AlignCenter)
 
-        self.screen_status = QLabel(
-            "Проверка Android..."
-        )
-
+        self.screen_status = QLabel("Эмулятор не запущен")
         self.screen_status.setFont(
             QFont("Segoe UI", 16, QFont.Bold)
         )
-
-        self.screen_status.setAlignment(
-            Qt.AlignCenter
-        )
+        self.screen_status.setAlignment(Qt.AlignCenter)
 
         self.connection_info = QLabel(
-            "Ожидание подключения"
+            "Нажми кнопку подключения"
         )
-
-        self.connection_info.setStyleSheet(
-            "color: #8490a0;"
-        )
-
-        self.connection_info.setAlignment(
-            Qt.AlignCenter
-        )
+        self.connection_info.setStyleSheet("color: #8490a0;")
+        self.connection_info.setAlignment(Qt.AlignCenter)
 
         screen_layout.addWidget(phone)
         screen_layout.addWidget(self.screen_status)
@@ -217,70 +331,46 @@ class DimaDroid(QMainWindow):
 
         layout.addWidget(screen, 1)
 
-        # CONNECTION
-
         connection_buttons = QHBoxLayout()
 
         self.connect_btn = QPushButton(
-            "↻   Подключить Android"
+            "↻   Запустить / подключить Android"
         )
+        self.connect_btn.clicked.connect(self.check_adb)
 
-        self.connect_btn.clicked.connect(
-            self.check_adb
-        )
-
-        connection_buttons.addWidget(
-            self.connect_btn
-        )
-
+        connection_buttons.addWidget(self.connect_btn)
         layout.addLayout(connection_buttons)
 
-        # APK SECTION
-
         apk_title = QLabel("Мои APK")
-        apk_title.setFont(
-            QFont("Segoe UI", 17, QFont.Bold)
-        )
-
+        apk_title.setFont(QFont("Segoe UI", 17, QFont.Bold))
         layout.addWidget(apk_title)
 
         self.apk_list = QListWidget()
         self.apk_list.setMaximumHeight(115)
-
         self.apk_list.currentRowChanged.connect(
             self.update_launch_button
         )
-
         layout.addWidget(self.apk_list)
 
         buttons = QHBoxLayout()
 
         upload = QPushButton("+   Добавить APK")
         upload.setObjectName("primary")
-
         upload.clicked.connect(self.add_apk)
 
         self.launch = QPushButton(
             "▶   Установить и запустить"
         )
-
         self.launch.setEnabled(False)
-
-        self.launch.clicked.connect(
-            self.install_and_launch
-        )
+        self.launch.clicked.connect(self.install_and_launch)
 
         buttons.addWidget(upload)
         buttons.addWidget(self.launch)
-
         layout.addLayout(buttons)
 
         main.addWidget(content)
 
-    # ADB
-
     def run_adb(self, arguments, timeout=30):
-
         if not ADB.exists():
             raise FileNotFoundError(
                 f"Не найден adb.exe:\n{ADB}"
@@ -306,97 +396,61 @@ class DimaDroid(QMainWindow):
         return result.stdout.strip()
 
     def check_adb(self):
+        if self.worker and self.worker.isRunning():
+            return
 
         self.connect_btn.setEnabled(False)
-        self.screen_status.setText(
-            "Подключение..."
-        )
+        self.launch.setEnabled(False)
 
+        self.screen_status.setStyleSheet("color: white;")
+        self.screen_status.setText("Подготовка Android...")
         self.connection_info.setText(
-            "Проверяем Android Emulator"
+            "Проверяем и запускаем эмулятор автоматически"
         )
 
-        QApplication.processEvents()
+        self.worker = EmulatorWorker()
+        self.worker.status.connect(self.on_worker_status)
+        self.worker.finished_ok.connect(self.on_worker_success)
+        self.worker.failed.connect(self.on_worker_error)
+        self.worker.start()
 
-        try:
+    def on_worker_status(self, title, info):
+        self.screen_status.setText(title)
+        self.connection_info.setText(info)
 
-            self.run_adb(
-                ["start-server"],
-                timeout=30
-            )
+    def on_worker_success(self, serial):
+        self.device_serial = serial
 
-            output = self.run_adb(
-                ["devices"],
-                timeout=30
-            )
+        self.screen_status.setText("Android подключён!")
+        self.screen_status.setStyleSheet(
+            "color: #50d28e;"
+        )
+        self.connection_info.setText(
+            f"Устройство: {serial}"
+        )
 
-            devices = []
+        self.connect_btn.setEnabled(True)
+        self.update_launch_button()
 
-            for line in output.splitlines():
+    def on_worker_error(self, error):
+        self.device_serial = None
 
-                parts = line.split()
+        self.screen_status.setText("Ошибка запуска Android")
+        self.screen_status.setStyleSheet(
+            "color: #ff7777;"
+        )
+        self.connection_info.setText(error)
 
-                if (
-                    len(parts) >= 2
-                    and parts[1] == "device"
-                    and parts[0].startswith("emulator-")
-                ):
-                    devices.append(parts[0])
+        self.connect_btn.setEnabled(True)
+        self.launch.setEnabled(False)
 
-            if not devices:
-
-                self.device_serial = None
-
-                self.screen_status.setText(
-                    "Android не подключён"
-                )
-
-                self.connection_info.setText(
-                    "Запусти виртуальный телефон в Android Studio"
-                )
-
-                self.launch.setEnabled(False)
-
-                return
-
-            self.device_serial = devices[0]
-
-            self.screen_status.setText(
-                "Android подключён!"
-            )
-
-            self.screen_status.setStyleSheet(
-                "color: #50d28e;"
-            )
-
-            self.connection_info.setText(
-                f"Устройство: {self.device_serial}"
-            )
-
-            self.update_launch_button()
-
-        except Exception as error:
-
-            self.device_serial = None
-
-            self.screen_status.setText(
-                "Ошибка подключения"
-            )
-
-            self.connection_info.setText(
-                str(error)
-            )
-
-            self.launch.setEnabled(False)
-
-        finally:
-
-            self.connect_btn.setEnabled(True)
-
-    # APK
+        QMessageBox.critical(
+            self,
+            "DimaDroid",
+            error
+        )
 
     def add_apk(self):
-
         path, _ = QFileDialog.getOpenFileName(
             self,
             "Выбрать Android-приложение",
@@ -408,25 +462,27 @@ class DimaDroid(QMainWindow):
             return
 
         if path in self.apk_files:
-
             QMessageBox.information(
                 self,
                 "DimaDroid",
                 "Это приложение уже добавлено."
             )
-
             return
 
         try:
-
             with zipfile.ZipFile(path, "r") as apk:
+                names = apk.namelist()
 
-                if "AndroidManifest.xml" not in apk.namelist():
+                if "AndroidManifest.xml" not in names:
                     raise ValueError(
                         "Не найден AndroidManifest.xml"
                     )
 
-                if "classes.dex" not in apk.namelist():
+                if not any(
+                    name == "classes.dex"
+                    or re.fullmatch(r"classes\d+\.dex", name)
+                    for name in names
+                ):
                     raise ValueError(
                         "Не найден classes.dex"
                     )
@@ -436,21 +492,17 @@ class DimaDroid(QMainWindow):
             ValueError,
             OSError
         ) as error:
-
             QMessageBox.warning(
                 self,
                 "Ошибка APK",
                 f"Не удалось проверить APK:\n{error}"
             )
-
             return
 
         self.apk_files.append(path)
 
         name = os.path.basename(path)
-        size = os.path.getsize(path) / (
-            1024 * 1024
-        )
+        size = os.path.getsize(path) / (1024 * 1024)
 
         self.apk_list.addItem(
             f"📦 {name} ({size:.1f} MB)"
@@ -459,10 +511,8 @@ class DimaDroid(QMainWindow):
         self.update_launch_button()
 
     def update_launch_button(self, *args):
-
         selected = (
-            self.apk_list.currentRow() >= 0
-            and self.apk_list.currentRow() < len(self.apk_files)
+            0 <= self.apk_list.currentRow() < len(self.apk_files)
         )
 
         self.launch.setEnabled(
@@ -470,14 +520,12 @@ class DimaDroid(QMainWindow):
         )
 
     def get_package_name(self, apk_path):
-
         aapt = find_aapt()
 
         if not aapt:
-
             raise FileNotFoundError(
                 "Не найден aapt.exe.\n"
-                "Нужно установить Android SDK Build-Tools "
+                "Установи Android SDK Build-Tools "
                 "через SDK Manager → SDK Tools."
             )
 
@@ -503,7 +551,6 @@ class DimaDroid(QMainWindow):
         )
 
         if not match:
-
             raise RuntimeError(
                 "Не удалось определить пакет APK:\n"
                 + result.stderr
@@ -512,40 +559,28 @@ class DimaDroid(QMainWindow):
         return match.group(1)
 
     def install_and_launch(self):
-
         row = self.apk_list.currentRow()
 
         if row < 0 or row >= len(self.apk_files):
             return
 
         if not self.device_serial:
-
             QMessageBox.warning(
                 self,
                 "DimaDroid",
                 "Сначала подключи Android."
             )
-
             return
 
         apk_path = self.apk_files[row]
 
         self.launch.setEnabled(False)
-
-        self.screen_status.setText(
-            "Установка приложения..."
-        )
-
-        self.connection_info.setText(
-            "Пожалуйста, подожди"
-        )
+        self.screen_status.setText("Установка приложения...")
+        self.connection_info.setText("Пожалуйста, подожди")
 
         QApplication.processEvents()
 
         try:
-
-            # INSTALL
-
             self.run_adb(
                 [
                     "-s",
@@ -557,13 +592,7 @@ class DimaDroid(QMainWindow):
                 timeout=180
             )
 
-            # PACKAGE NAME
-
-            package = self.get_package_name(
-                apk_path
-            )
-
-            # LAUNCH
+            package = self.get_package_name(apk_path)
 
             self.run_adb(
                 [
@@ -583,11 +612,9 @@ class DimaDroid(QMainWindow):
             self.screen_status.setText(
                 "Приложение запущено!"
             )
-
             self.screen_status.setStyleSheet(
                 "color: #50d28e;"
             )
-
             self.connection_info.setText(
                 f"Пакет: {package}"
             )
@@ -599,11 +626,9 @@ class DimaDroid(QMainWindow):
             )
 
         except Exception as error:
-
             self.screen_status.setText(
                 "Не удалось запустить APK"
             )
-
             self.connection_info.setText(
                 "Смотри подробности ошибки"
             )
@@ -615,15 +640,10 @@ class DimaDroid(QMainWindow):
             )
 
         finally:
-
-            self.launch.setEnabled(
-                self.apk_list.currentRow() >= 0
-                and self.device_serial is not None
-            )
+            self.update_launch_button()
 
 
 if __name__ == "__main__":
-
     app = QApplication(sys.argv)
 
     window = DimaDroid()
