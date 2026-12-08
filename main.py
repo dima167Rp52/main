@@ -74,7 +74,9 @@ def find_emulator_window():
         title = ctypes.create_unicode_buffer(length + 1)
         user32.GetWindowTextW(hwnd, title, length + 1)
 
-        if "Android Emulator" in title.value or title.value == "DimaDroid":
+        # Не ищем окно по имени AVD "DimaDroid": так можно случайно
+        # выбрать главное окно самого приложения и встроить его в себя.
+        if "Android Emulator" in title.value:
             found.append(hwnd)
             return False
 
