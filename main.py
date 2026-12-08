@@ -12,7 +12,7 @@ from pathlib import Path
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout,
     QHBoxLayout, QLabel, QPushButton, QFileDialog,
-    QListWidget, QFrame, QMessageBox
+    QListWidget, QFrame, QMessageBox, QTabWidget
 )
 from PySide6.QtCore import Qt, QThread, Signal, QTimer
 from PySide6.QtGui import QFont
@@ -330,117 +330,128 @@ class DimaDroid(QMainWindow):
 
         logo = QLabel("📱 DimaDroid")
         logo.setFont(QFont("Segoe UI", 19, QFont.Bold))
-
         side.addWidget(logo)
         side.addSpacing(35)
 
         self.home_btn = QPushButton("⌂   Главная")
         self.apps_btn = QPushButton("▣   Приложения")
         self.settings_btn = QPushButton("⚙   Настройки")
-
         side.addWidget(self.home_btn)
         side.addWidget(self.apps_btn)
         side.addWidget(self.settings_btn)
-
         side.addStretch()
 
         version = QLabel("DimaDroid v0.3.0")
         version.setStyleSheet("color: #778394;")
         side.addWidget(version)
-
         main.addWidget(sidebar)
 
-        content = QWidget()
-        layout = QVBoxLayout(content)
+        self.tabs = QTabWidget()
+        self.tabs.setDocumentMode(True)
+        self.tabs.setStyleSheet("""
+            QTabWidget::pane {
+                border: 0;
+                background: #101319;
+            }
+            QTabBar::tab {
+                background: #171c24;
+                color: #aeb8c6;
+                padding: 11px 22px;
+                margin-right: 5px;
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+            }
+            QTabBar::tab:selected {
+                background: #252d39;
+                color: white;
+            }
+        """)
+        main.addWidget(self.tabs, 1)
+
+        # Вкладка с управлением APK.
+        home_tab = QWidget()
+        layout = QVBoxLayout(home_tab)
         layout.setContentsMargins(30, 25, 30, 25)
         layout.setSpacing(18)
 
-        title = QLabel("Android Emulator")
+        title = QLabel("DimaDroid")
         title.setFont(QFont("Segoe UI", 25, QFont.Bold))
         layout.addWidget(title)
 
-        subtitle = QLabel(
-            "Локальный запуск Android-приложений"
-        )
+        subtitle = QLabel("Локальный запуск Android-приложений")
         subtitle.setStyleSheet("color: #8995a5;")
         layout.addWidget(subtitle)
 
-        screen = QFrame()
-        screen.setStyleSheet("""
-            QFrame {
-                background: #090c11;
-                border: 1px solid #303846;
-                border-radius: 15px;
-            }
-        """)
-        screen.setMinimumHeight(330)
-
-        screen_layout = QVBoxLayout(screen)
-        screen_layout.setAlignment(Qt.AlignCenter)
-
-        phone = QLabel("📱")
-        phone.setFont(QFont("Segoe UI", 55))
-        phone.setAlignment(Qt.AlignCenter)
-
-        self.screen_status = QLabel("Эмулятор не запущен")
-        self.screen_status.setFont(
-            QFont("Segoe UI", 16, QFont.Bold)
-        )
-        self.screen_status.setAlignment(Qt.AlignCenter)
-
-        self.connection_info = QLabel(
-            "Нажми кнопку подключения"
-        )
-        self.connection_info.setStyleSheet("color: #8490a0;")
-        self.connection_info.setAlignment(Qt.AlignCenter)
-
-        self.screen_container = screen
-        self.placeholder_widgets = [phone, self.screen_status, self.connection_info]
-
-        screen_layout.addWidget(phone)
-        screen_layout.addWidget(self.screen_status)
-        screen_layout.addWidget(self.connection_info)
-
-        layout.addWidget(screen, 1)
-
-        connection_buttons = QHBoxLayout()
-
-        self.connect_btn = QPushButton(
-            "↻   Запустить / подключить Android"
-        )
+        self.connect_btn = QPushButton("↻   Запустить / подключить Android")
         self.connect_btn.clicked.connect(self.check_adb)
-
-        connection_buttons.addWidget(self.connect_btn)
-        layout.addLayout(connection_buttons)
+        layout.addWidget(self.connect_btn)
 
         apk_title = QLabel("Мои APK")
         apk_title.setFont(QFont("Segoe UI", 17, QFont.Bold))
         layout.addWidget(apk_title)
 
         self.apk_list = QListWidget()
-        self.apk_list.setMaximumHeight(115)
-        self.apk_list.currentRowChanged.connect(
-            self.update_launch_button
-        )
+        self.apk_list.setMaximumHeight(180)
+        self.apk_list.currentRowChanged.connect(self.update_launch_button)
         layout.addWidget(self.apk_list)
 
         buttons = QHBoxLayout()
-
         upload = QPushButton("+   Добавить APK")
         upload.setObjectName("primary")
         upload.clicked.connect(self.add_apk)
 
-        self.launch = QPushButton(
-            "▶   Установить и запустить"
-        )
+        self.launch = QPushButton("▶   Установить и запустить")
         self.launch.setEnabled(False)
         self.launch.clicked.connect(self.install_and_launch)
-
         buttons.addWidget(upload)
         buttons.addWidget(self.launch)
         layout.addLayout(buttons)
+        layout.addStretch()
 
-        main.addWidget(content)
+        self.tabs.addTab(home_tab, "Главная")
+
+        # Отдельная вкладка для полноценного окна эмулятора.
+        android_tab = QWidget()
+        android_layout = QVBoxLayout(android_tab)
+        android_layout.setContentsMargins(18, 18, 18, 18)
+        android_layout.setSpacing(10)
+
+        android_header = QLabel("Android — эмулятор")
+        android_header.setFont(QFont("Segoe UI", 20, QFont.Bold))
+        android_layout.addWidget(android_header)
+
+        self.screen_status = QLabel("Эмулятор не запущен")
+        self.screen_status.setFont(QFont("Segoe UI", 12, QFont.Bold))
+        self.connection_info = QLabel("Нажми «Запустить / подключить Android» на вкладке «Главная»")
+        self.connection_info.setStyleSheet("color: #8490a0;")
+        android_layout.addWidget(self.screen_status)
+        android_layout.addWidget(self.connection_info)
+
+        self.screen_container = QFrame()
+        self.screen_container.setObjectName("emulatorHost")
+        self.screen_container.setStyleSheet("""
+            QFrame#emulatorHost {
+                background: #090c11;
+                border: 1px solid #303846;
+                border-radius: 10px;
+            }
+        """)
+        self.screen_container.setMinimumSize(500, 350)
+        host_layout = QVBoxLayout(self.screen_container)
+        host_layout.setContentsMargins(0, 0, 0, 0)
+
+        phone = QLabel("📱")
+        phone.setFont(QFont("Segoe UI", 48))
+        phone.setAlignment(Qt.AlignCenter)
+        host_layout.addWidget(phone)
+        self.placeholder_widgets = [phone]
+
+        android_layout.addWidget(self.screen_container, 1)
+        self.tabs.addTab(android_tab, "Android")
+
+        self.home_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(0))
+        self.apps_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(0))
+        self.settings_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
 
     def run_adb(self, arguments, timeout=30):
         if not ADB.exists():
