@@ -451,23 +451,25 @@ class DimaDroid(QMainWindow):
         )
 
     def add_apk(self):
-        path, _ = QFileDialog.getOpenFileName(
+        dialog = QFileDialog(
             self,
-            "Выбрать Android-приложение",
-            "",
-            "Android APK (*.apk)"
+            "Выбрать Android-приложение"
+        )
+        dialog.setFileMode(QFileDialog.ExistingFile)
+        dialog.setNameFilter("Android APK (*.apk)")
+        dialog.setLabelText(
+            QFileDialog.Accept,
+            "Открыть APK"
         )
 
-        if not path:
+        if dialog.exec() != QFileDialog.Accepted:
             return
 
-        if path in self.apk_files:
-            QMessageBox.information(
-                self,
-                "DimaDroid",
-                "Это приложение уже добавлено."
-            )
+        selected = dialog.selectedFiles()
+        if not selected:
             return
+
+        path = selected[0]
 
         try:
             with zipfile.ZipFile(path, "r") as apk:
@@ -499,16 +501,23 @@ class DimaDroid(QMainWindow):
             )
             return
 
-        self.apk_files.append(path)
+        if path not in self.apk_files:
+            self.apk_files.append(path)
 
-        name = os.path.basename(path)
-        size = os.path.getsize(path) / (1024 * 1024)
+            name = os.path.basename(path)
+            size = os.path.getsize(path) / (1024 * 1024)
 
-        self.apk_list.addItem(
-            f"📦 {name} ({size:.1f} MB)"
-        )
+            self.apk_list.addItem(
+                f"📦 {name} ({size:.1f} MB)"
+            )
 
-        self.update_launch_button()
+        self.pending_apk_path = path
+
+        if self.device_serial:
+            self.pending_apk_path = None
+            self.install_apk(path)
+        else:
+            self.check_adb()
 
     def update_launch_button(self, *args):
         selected = (
@@ -572,11 +581,20 @@ class DimaDroid(QMainWindow):
             )
             return
 
-        apk_path = self.apk_files[row]
+        self.install_apk(self.apk_files[row])
+
+    def install_apk(self, apk_path):
+        if not self.device_serial:
+            self.pending_apk_path = apk_path
+            self.check_adb()
+            return
 
         self.launch.setEnabled(False)
+        self.screen_status.setStyleSheet("color: white;")
         self.screen_status.setText("Установка приложения...")
-        self.connection_info.setText("Пожалуйста, подожди")
+        self.connection_info.setText(
+            f"Устанавливаем: {os.path.basename(apk_path)}"
+        )
 
         QApplication.processEvents()
 
@@ -628,6 +646,9 @@ class DimaDroid(QMainWindow):
         except Exception as error:
             self.screen_status.setText(
                 "Не удалось запустить APK"
+            )
+            self.screen_status.setStyleSheet(
+                "color: #ff7777;"
             )
             self.connection_info.setText(
                 "Смотри подробности ошибки"
