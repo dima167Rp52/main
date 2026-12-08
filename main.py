@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QPushButton, QFileDialog,
     QListWidget, QFrame, QMessageBox
 )
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal, QTimer
 from PySide6.QtGui import QFont
 
 
@@ -449,6 +449,68 @@ class DimaDroid(QMainWindow):
             "DimaDroid",
             error
         )
+
+    def open_apk_from_explorer(self, path):
+        path = os.path.abspath(path)
+
+        if not os.path.isfile(path):
+            QMessageBox.warning(
+                self,
+                "DimaDroid",
+                f"Файл не найден:\n{path}"
+            )
+            return
+
+        if not path.lower().endswith(".apk"):
+            QMessageBox.warning(
+                self,
+                "DimaDroid",
+                "DimaDroid принимает APK-файлы."
+            )
+            return
+
+        try:
+            with zipfile.ZipFile(path, "r") as apk:
+                names = apk.namelist()
+
+                if "AndroidManifest.xml" not in names:
+                    raise ValueError("Не найден AndroidManifest.xml")
+
+                if not any(
+                    name == "classes.dex"
+                    or re.fullmatch(r"classes\d+\.dex", name)
+                    for name in names
+                ):
+                    raise ValueError("Не найден classes.dex")
+
+        except (zipfile.BadZipFile, ValueError, OSError) as error:
+            QMessageBox.warning(
+                self,
+                "Ошибка APK",
+                f"Не удалось проверить APK:\n{error}"
+            )
+            return
+
+        if path not in self.apk_files:
+            self.apk_files.append(path)
+            name = os.path.basename(path)
+            size = os.path.getsize(path) / (1024 * 1024)
+            self.apk_list.addItem(
+                f"📦 {name} ({size:.1f} MB)"
+            )
+
+        self.apk_list.setCurrentRow(self.apk_files.index(path))
+        self.pending_apk_path = path
+        self.screen_status.setText("Подготовка APK...")
+        self.connection_info.setText(
+            f"Получен файл из Проводника: {os.path.basename(path)}"
+        )
+
+        if self.device_serial:
+            self.pending_apk_path = None
+            self.install_apk(path)
+        else:
+            self.check_adb()
 
     def add_apk(self):
         dialog = QFileDialog(
