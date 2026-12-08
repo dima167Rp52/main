@@ -3,6 +3,7 @@ import sys
 import os
 import zipfile
 import subprocess
+import csv
 import re
 import time
 import ctypes
@@ -46,6 +47,11 @@ user32.GetWindowTextLengthW.argtypes = [wintypes.HWND]
 user32.GetWindowTextLengthW.restype = ctypes.c_int
 user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
 user32.GetWindowTextW.restype = ctypes.c_int
+user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+user32.ShowWindow.restype = wintypes.BOOL
+SW_RESTORE = 9
 user32.SetParent.argtypes = [wintypes.HWND, wintypes.HWND]
 user32.SetParent.restype = wintypes.HWND
 user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
@@ -60,36 +66,62 @@ user32.SetWindowPos.restype = wintypes.BOOL
 
 
 def find_emulator_window(app_hwnd=None):
+    # Ищем окно по PID настоящих процессов Android Emulator/QEMU,
+    # а не по заголовку: он зависит от версии эмулятора.
+    process_ids = set()
+    try:
+        result = subprocess.run(
+            ["tasklist", "/FO", "CSV", "/NH"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            creationflags=subprocess.CREATE_NO_WINDOW
+        )
+        for row in csv.reader(result.stdout.splitlines()):
+            if len(row) >= 2 and row[0].lower() in (
+                "emulator.exe",
+                "qemu-system-x86_64.exe"
+            ):
+                try:
+                    process_ids.add(int(row[1].replace(",", "")))
+                except ValueError:
+                    pass
+    except Exception:
+        return None
+
+    if not process_ids:
+        return None
+
     found = []
 
     @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     def callback(hwnd, _):
-        # Никогда не разрешаем встроить главное окно DimaDroid в его же вкладку.
-        if app_hwnd and hwnd == app_hwnd:
+        if app_hwnd and int(hwnd) == app_hwnd:
             return True
-
         if not user32.IsWindowVisible(hwnd):
             return True
 
-        length = user32.GetWindowTextLengthW(hwnd)
-        if length <= 0:
+        owner_pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner_pid))
+        if owner_pid.value not in process_ids:
             return True
 
-        title = ctypes.create_unicode_buffer(length + 1)
-        user32.GetWindowTextW(hwnd, title, length + 1)
-        window_title = title.value.strip()
+        length = user32.GetWindowTextLengthW(hwnd)
+        title = ctypes.create_unicode_buffer(max(1, length + 1))
+        if length:
+            user32.GetWindowTextW(hwnd, title, length + 1)
 
-        # В разных версиях Android Emulator заголовок бывает как
-        # "Android Emulator", так и просто именем AVD ("DimaDroid").
-        if "Android Emulator" in window_title or window_title == AVD_NAME:
-            found.append(hwnd)
-            return False
-
+        # Предпочитаем окно с заголовком, но принимаем и пустой заголовок:
+        # некоторые версии Android Emulator именно так создают окно QEMU.
+        priority = 0 if title.value.strip() else 1
+        found.append((priority, int(hwnd)))
         return True
 
     user32.EnumWindows(callback, 0)
-    return found[0] if found else None
-
+    if not found:
+        return None
+    found.sort(key=lambda item: item[0])
+    return found[0][1]
 
 def find_aapt():
     build_tools = SDK / "build-tools"
@@ -552,6 +584,7 @@ class DimaDroid(QMainWindow):
                 parent_hwnd = int(self.screen_container.winId())
 
                 user32.SetParent(hwnd, parent_hwnd)
+                user32.ShowWindow(hwnd, SW_RESTORE)
 
                 get_style = user32.GetWindowLongPtrW
                 set_style = user32.SetWindowLongPtrW
