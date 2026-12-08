@@ -198,6 +198,7 @@ class DimaDroid(QMainWindow):
         self.apk_files = []
         self.device_serial = None
         self.worker = None
+        self.pending_apk_path = None
 
         self.setStyleSheet("""
             QMainWindow, QWidget {
@@ -431,6 +432,11 @@ class DimaDroid(QMainWindow):
 
         self.connect_btn.setEnabled(True)
         self.update_launch_button()
+
+        if self.pending_apk_path:
+            apk_path = self.pending_apk_path
+            self.pending_apk_path = None
+            QTimer.singleShot(300, lambda p=apk_path: self.install_apk(p))
 
     def on_worker_error(self, error):
         self.device_serial = None
@@ -731,5 +737,13 @@ if __name__ == "__main__":
 
     window = DimaDroid()
     window.show()
+
+    # Путь к APK передаётся Windows через аргумент командной строки.
+    if len(sys.argv) > 1:
+        apk_argument = sys.argv[1]
+        QTimer.singleShot(
+            0,
+            lambda p=apk_argument: window.open_apk_from_explorer(p)
+        )
 
     sys.exit(app.exec())
