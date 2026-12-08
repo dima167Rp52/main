@@ -1,0 +1,682 @@
+--------- beginning of main
+12-08 17:53:12.694   709  1375 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-08 17:53:13.148   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:13.153   323  3077 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:13.308  3037  3037 E libnfc_nci: Timeout waiting for NFC AIDL service (future).
+12-08 17:53:13.308  3037  3037 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: Failed to retrieve the NFC AIDL!
+12-08 17:53:13.308  3037  3037 E libnfc_nci: Exit current process to recover.
+12-08 17:53:13.318   489   489 I Zygote  : Process 3037 exited cleanly (0)
+--------- beginning of system
+12-08 17:53:13.318   709  2724 I ActivityManager: Process com.google.android.nfc (pid 3037) has died: pers PER
+12-08 17:53:13.318   709  2724 W ActivityManager: Re-adding persistent process ProcessRecord{d6a306b 3037:com.google.android.nfc/1027}
+12-08 17:53:13.318   709  2724 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f807ab23 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-08 17:53:13.319   709   757 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_3037
+12-08 17:53:13.326   489   489 D Zygote  : Forked child process 3079
+12-08 17:53:13.327   709   756 I ActivityManager: Start proc 3079:com.google.android.nfc/1027 for restart com.google.android.nfc
+12-08 17:53:13.336  3079  3079 I libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1027/pid_3079
+12-08 17:53:13.351  3079  3079 I Zygote  : Process 3079 created for com.google.android.nfc
+12-08 17:53:13.351  3079  3079 I gle.android.nfc: Using generational CollectorTypeCMC GC.
+12-08 17:53:13.352  3079  3079 W gle.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-08 17:53:13.352  3079  3079 W gle.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-08 17:53:13.360  3079  3079 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 17:53:13.371  3079  3079 D CompatChangeReporter: Compat change id reported: 333566037; UID 1027; state: ENABLED
+12-08 17:53:13.375  3079  3079 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk. target_sdk_version=37, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015:/system/lib64:/system_ext/lib64
+12-08 17:53:13.375  3079  3079 D nativeloader: InitApexLibraries:
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_appsearch: libappsearchservice.so:libicing_anywhere.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_art: libartservice.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so:libnfc_rust_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_profiling: libanomaly_detector_service_jni.so
+12-08 17:53:13.375  3079  3079 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice
+12-08 17:53:13.379  3079  3079 D ActivityThread: Set OS env TMPDIR to /data/user_de/0/com.google.android.nfc/cache
+12-08 17:53:13.380  3079  3079 V GraphicsEnvironment: Currently set values for:
+12-08 17:53:13.380  3079  3079 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 17:53:13.380  3079  3079 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 17:53:13.380  3079  3079 V GraphicsEnvironment: com.google.android.nfc is not listed in per-application setting
+12-08 17:53:13.381  3079  3079 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-08 17:53:13.382  3079  3079 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 17:53:13.384  3079  3079 D CompatChangeReporter: Compat change id reported: 407952621; UID 1027; state: ENABLED
+12-08 17:53:13.384  3079  3079 D CompatChangeReporter: Compat change id reported: 419020719; UID 1027; state: ENABLED
+12-08 17:53:13.403  3079  3079 I RegisteredComponentCache: generateComponentsList: New Components =>
+12-08 17:53:13.403  3079  3079 I RegisteredComponentCache: ComponentInfo: ResolveInfo{265c1aa com.google.android.tag/com.android.apps.tag.TagViewer m=0x108000 userHandle=UserHandle{0}}, techs: android.nfc.tech.Ndef,
+12-08 17:53:13.403  3079  3079 I RegisteredComponentCache: generateComponentsList: Removed Components =>
+12-08 17:53:13.405  3079  3098 D CompatChangeReporter: Compat change id reported: 458413887; UID 1027; state: ENABLED
+12-08 17:53:13.410  3079  3099 I NfcEventLog: readListFromLogFile: No NFC events found in log file
+12-08 17:53:13.416  3079  3079 I NfcService: Starting NFC service
+12-08 17:53:13.417  3079  3079 I NativeNfcManager: Loading C NFC Support
+12-08 17:53:13.421  3079  3079 D nativeloader: Load libnfc_nci_jni.so using class loader ns clns-shared-9 (caller=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk): ok
+12-08 17:53:13.421  3079  3079 I libnfc_nci: JNI_OnLoad: NFC Service: loading nci JNI
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - Parsing file '/etc/libnfc-nci.conf'
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NFC_DEBUG_ENABLED] = 0
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NFA_STORAGE] = "/data/nfc"
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [PRESERVE_STORAGE] = 0x01
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [POLLING_TECH_MASK] = 0x0F
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [UICC_LISTEN_TECH_MASK] = 0x07
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NFA_MAX_EE_SUPPORTED] = 0x02
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [AID_FOR_EMPTY_SELECT] = {08:A0:00:00:01:51:00:00:00}
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [AID_MATCHING_MODE] = 0x01
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NCI_RESET_TYPE] = 0x00
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [PRESENCE_CHECK_RETRY_COUNT] = 0
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [EUICC_MEP_MODE] = 0x03
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NFCEE_EVENT_RF_DISCOVERY_OPTION] = 0x00
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [OPTIMIZE_ROUTING_TABLE_UPDATE] = 0x00
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [NFA_EE_ROUTE_DEBOUNCE_TIMER] = 0x01
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [KOVIO_PRESENCE_CHECK_TYPE] = 0x00
+12-08 17:53:13.421  3079  3079 I libnfc_nci: ConfigFile - [RECOVERY_OPTION] = 1
+12-08 17:53:13.421  3079  3079 I libnfc_nci: NfcAdaptation:440
+12-08 17:53:13.421  3079  3079 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: INfc::getService()
+12-08 17:53:13.422   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.2::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:13.422   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.1::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:13.423   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.0::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:13.429   323  3101 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:14.153   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:14.160   323  3102 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:14.223  2480  2480 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package com.google.android.gms'
+12-08 17:53:14.290  3109  3109 I android.hardware.uwb: uwb_default_hal: UWB HAL starting up
+12-08 17:53:14.302  3109  3109 E android.hardware.uwb: uwb_default_hal: panicked at hardware/interfaces/uwb/aidl/default/src/uwb_chip.rs:56:14:
+12-08 17:53:14.302  3109  3109 E android.hardware.uwb: failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }
+--------- beginning of crash
+12-08 17:53:14.304  3109  3109 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3109 (android.hardwar), pid 3109 (android.hardwar)
+12-08 17:53:14.345  3130  3130 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-08 17:53:14.348   391   391 I tombstoned: received crash request for pid 3109
+12-08 17:53:14.350  3130  3130 I crash_dump64: performing dump of process 3109 (target tid = 3109)
+12-08 17:53:14.371  3130  3130 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-08 17:53:14.371  3130  3130 F DEBUG   : Build fingerprint: 'google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.015/16516427:user/dev-keys'
+12-08 17:53:14.371  3130  3130 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-08 17:53:14.371  3130  3130 F DEBUG   : Revision: '0'
+12-08 17:53:14.371  3130  3130 F DEBUG   : ABI: 'x86_64'
+12-08 17:53:14.371  3130  3130 F DEBUG   : Timestamp: 2026-12-08 17:53:14.351529500+0300
+12-08 17:53:14.371  3130  3130 F DEBUG   : Process uptime: 1s
+12-08 17:53:14.371  3130  3130 F DEBUG   : Page size: 16384 bytes
+12-08 17:53:14.372  3130  3130 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.uwb-service
+12-08 17:53:14.372  3130  3130 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.uwb-service /dev/uwb0
+12-08 17:53:14.372  3130  3130 F DEBUG   : pid: 3109, ppid: 1, tid: 3109, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.uwb-service <<<
+12-08 17:53:14.372  3130  3130 F DEBUG   : uid: 1083
+12-08 17:53:14.372  3130  3130 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-08 17:53:14.372  3130  3130 F DEBUG   : Abort message: 'failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }'
+12-08 17:53:14.372  3130  3130 F DEBUG   :
+12-08 17:53:14.372  3130  3130 F DEBUG   :     rax 0000000000000000  rbx 0000000000000c25  rcx 000079e6b4eab06d  rdx 0000000000000006
+12-08 17:53:14.372  3130  3130 F DEBUG   :     r8  00007ffac763a3b0  r9  00007ffac763a3b0  r10 00007ffac763a170  r11 0000000000000207
+12-08 17:53:14.372  3130  3130 F DEBUG   :     r12 0000000000000000  r13 00007ffac763a310  r14 0000000000000c25  r15 00007ffac763a170
+12-08 17:53:14.372  3130  3130 F DEBUG   :     rdi 0000000000000c25  rsi 0000000000000c25
+12-08 17:53:14.372  3130  3130 F DEBUG   :     rbp 00007ffac763a220  rsp 00007ffac763a170  rip 000079e6b4eab06d  err 0000000000000000
+12-08 17:53:14.372  3130  3130 F DEBUG   :
+12-08 17:53:14.372  3130  3130 F DEBUG   : 18 total frames
+12-08 17:53:14.372  3130  3130 F DEBUG   : backtrace:
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #00 pc 000000000005b06d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #01 pc 000000000003ed09  /vendor/bin/hw/android.hardware.uwb-service (std::sys::pal::unix::abort_internal+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #02 pc 000000000003c488  /vendor/bin/hw/android.hardware.uwb-service (std::process::abort+8) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #03 pc 0000000000038e89  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_abort+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #04 pc 000000000002d262  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_start_panic+18) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #05 pc 0000000000038e79  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_panic+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #06 pc 000000000003c72f  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_with_hook+260) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #07 pc 0000000000038516  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_handler::{closure#0}+70) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #08 pc 0000000000038eab  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_begin_unwind+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #09 pc 00000000000253db  /vendor/bin/hw/android.hardware.uwb-service (core::panicking::panic_fmt+43) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #10 pc 0000000000025261  /vendor/bin/hw/android.hardware.uwb-service (core::result::unwrap_failed+81) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #11 pc 00000000000641af  /vendor/bin/hw/android.hardware.uwb-service (<uwb_default_hal::uwb_chip::UwbChip>::new::{closure#0}+7999) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #12 pc 000000000006865a  /vendor/bin/hw/android.hardware.uwb-service (<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>, <uwb_default_hal::uwb::Uwb>::from_chips<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>>::{closure#0}> as core::iter::traits::iterator::Iterator>::next+3434) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #13 pc 0000000000065c77  /vendor/bin/hw/android.hardware.uwb-service (uwb_default_hal::main+791) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #14 pc 00000000000619fb  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #15 pc 000000000003bce6  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start_internal+534) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #16 pc 000000000006b193  /vendor/bin/hw/android.hardware.uwb-service (main+51) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:14.372  3130  3130 F DEBUG   :       #17 pc 00000000000c3cd0  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+112) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:14.372  3130  3130 F DEBUG   :
+12-08 17:53:14.372  3130  3130 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-08 17:53:14.372  3130  3130 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-08 17:53:14.375   709  1534 W NativeCrashListener: Couldn't find ProcessRecord for pid 3109
+12-08 17:53:14.386   391   391 E tombstoned: Tombstone written to: tombstone_07
+12-08 17:53:14.388   709   925 E NativeTombstoneManager: Tombstone's UID (1083) not an app, ignoring
+12-08 17:53:14.428  3079  3100 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:14.444  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.444  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.447  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.449  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-08 17:53:14.449  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-08 17:53:14.449   323  3134 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:14.451  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.454  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.455  3133  3133 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-08 17:53:14.455  3133  3133 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-08 17:53:14.456  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.458  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.460  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.461  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.463  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000012/dl-Appsearch.optional_264633100800.apk has no usable artifacts
+12-08 17:53:14.465  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000010/dl-PlayCloudSearch.optional_263237100000.apk has no usable artifacts
+12-08 17:53:14.467  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-MlkitBarcodeUi.optional_263237100800.apk has no usable artifacts
+12-08 17:53:14.469  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-08 17:53:14.470  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000019/dl-MlkitBarcodeUi.optional_264633100800.apk has no usable artifacts
+12-08 17:53:14.470  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-08 17:53:14.472  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-MlkitOcrCommon.optional_263237100800.apk has no usable artifacts
+12-08 17:53:14.473  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-08 17:53:14.475  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000016/dl-PlayCloudSearch.optional_264633100000.apk has no usable artifacts
+12-08 17:53:14.476  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-IdentityCredentialsPlatform.optional_264633100800.apk has no usable artifacts
+12-08 17:53:14.478  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-VisionOcr.optional_263237100000.apk has no usable artifacts
+12-08 17:53:14.481  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-Appsearch.optional_263237100800.apk has no usable artifacts
+12-08 17:53:14.482  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000d/dl-IdentityCredentialsPlatform.optional_263237100800.apk has no usable artifacts
+12-08 17:53:14.485  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000009/dl-TfliteDynamiteDynamite.integ_260580502100800.apk has no usable artifacts
+12-08 17:53:14.486  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-VisionOcr.optional_264633100000.apk has no usable artifacts
+12-08 17:53:14.489  3232  5298 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:14.490  3232  5298 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-08 17:53:14.491  3232  5298 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000001a/dl-Games.optional_264633100000.apk has no usable artifacts
+12-08 17:53:14.692  1701  1945 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-08 17:53:14.692  1701  1945 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-08 17:53:14.692  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-08 17:53:14.692  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.692  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.693  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:14.694  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.694  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:14.695  1701  1945 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-08 17:53:14.695  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-08 17:53:14.695  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.695  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.695  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-08 17:53:14.697  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.697  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-08 17:53:14.697  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.697  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.697  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:14.697  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.697  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:14.697  1701  1945 D SatelliteController: isInSatelliteModeForCarrierRoaming: subId=1, connectType=0, result=false
+12-08 17:53:14.697  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-08 17:53:14.697  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.698  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.698  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:14.698  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.698  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:14.698  1701  1945 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-08 17:53:14.698  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-08 17:53:14.698  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.698  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.698  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-08 17:53:14.699  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.699  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-08 17:53:14.699  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:14.699  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:14.699  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:14.699  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:14.699  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:14.699  1701  1945 D SatelliteController: isInSatelliteModeForCarrierRoaming: subId=1, connectType=0, result=false
+12-08 17:53:14.718   549   549 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.719   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.730  1509  1515 W ndroid.systemui: Missing inline cache for java.lang.Object com.android.systemui.statusbar.pipeline.mobile.ui.binder.MobileIconBinder$bind$1$2$1$2$2.emit(java.lang.Object, kotlin.coroutines.Continuation)
+12-08 17:53:14.745   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.746   549   598 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-08 17:53:14.870   500  5319 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2273920
+12-08 17:53:14.870   500  5319 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: joining consumeThread
+12-08 17:53:14.871   500  3062 D android.hardware.audio@7.1-impl.ranchu: consumeThread: exiting
+12-08 17:53:15.159   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:15.164   323  3135 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:15.433  3079  3100 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:15.438   323  3136 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:15.697   709  1375 E WifiDataStall: Ignore this poll. newStats: null txLinkSpeedMbps: 1 rxLinkSpeedMbps: 2 rssi: -50 connectionCapabilities: com.android.server.wifi.WifiNative$ConnectionCapabilities@85be09f
+12-08 17:53:15.698   709  1375 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-08 17:53:15.698   709  1375 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-08 17:53:15.698   709  1375 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-08 17:53:16.163   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:16.169   323  3137 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:16.424  3079  3079 E libnfc_nci: Timeout waiting for NFC AIDL service (future).
+12-08 17:53:16.424  3079  3079 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: Failed to retrieve the NFC AIDL!
+12-08 17:53:16.424  3079  3079 E libnfc_nci: Exit current process to recover.
+12-08 17:53:16.434   709  2724 I ActivityManager: Process com.google.android.nfc (pid 3079) has died: pers PER
+12-08 17:53:16.434   489   489 I Zygote  : Process 3079 exited cleanly (0)
+12-08 17:53:16.434   709  2724 W ActivityManager: Re-adding persistent process ProcessRecord{d6a306b 3079:com.google.android.nfc/1027}
+12-08 17:53:16.435   709  2724 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f807ab23 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-08 17:53:16.435   709   757 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_3079
+12-08 17:53:16.443   489   489 D Zygote  : Forked child process 3138
+12-08 17:53:16.447   709   756 I ActivityManager: Start proc 3138:com.google.android.nfc/1027 for restart com.google.android.nfc
+12-08 17:53:16.449  3138  3138 I libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1027/pid_3138
+12-08 17:53:16.468  3138  3138 I Zygote  : Process 3138 created for com.google.android.nfc
+12-08 17:53:16.469  3138  3138 I gle.android.nfc: Using generational CollectorTypeCMC GC.
+12-08 17:53:16.469  3138  3138 W gle.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-08 17:53:16.469  3138  3138 W gle.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-08 17:53:16.475  3138  3138 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 17:53:16.486  3138  3138 D CompatChangeReporter: Compat change id reported: 333566037; UID 1027; state: ENABLED
+12-08 17:53:16.489  3138  3138 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk. target_sdk_version=37, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015:/system/lib64:/system_ext/lib64
+12-08 17:53:16.490  3138  3138 D nativeloader: InitApexLibraries:
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_appsearch: libappsearchservice.so:libicing_anywhere.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_art: libartservice.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so:libnfc_rust_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_profiling: libanomaly_detector_service_jni.so
+12-08 17:53:16.490  3138  3138 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice
+12-08 17:53:16.493  3138  3138 D ActivityThread: Set OS env TMPDIR to /data/user_de/0/com.google.android.nfc/cache
+12-08 17:53:16.495  3138  3138 V GraphicsEnvironment: Currently set values for:
+12-08 17:53:16.495  3138  3138 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 17:53:16.495  3138  3138 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 17:53:16.495  3138  3138 V GraphicsEnvironment: com.google.android.nfc is not listed in per-application setting
+12-08 17:53:16.495  3138  3138 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-08 17:53:16.497  3138  3138 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 17:53:16.498  3138  3138 D CompatChangeReporter: Compat change id reported: 407952621; UID 1027; state: ENABLED
+12-08 17:53:16.498  3138  3138 D CompatChangeReporter: Compat change id reported: 419020719; UID 1027; state: ENABLED
+12-08 17:53:16.519  3138  3138 I RegisteredComponentCache: generateComponentsList: New Components =>
+12-08 17:53:16.519  3138  3138 I RegisteredComponentCache: ComponentInfo: ResolveInfo{265c1aa com.google.android.tag/com.android.apps.tag.TagViewer m=0x108000 userHandle=UserHandle{0}}, techs: android.nfc.tech.Ndef,
+12-08 17:53:16.519  3138  3138 I RegisteredComponentCache: generateComponentsList: Removed Components =>
+12-08 17:53:16.520  3138  3155 D CompatChangeReporter: Compat change id reported: 458413887; UID 1027; state: ENABLED
+12-08 17:53:16.526  3138  3156 I NfcEventLog: readListFromLogFile: No NFC events found in log file
+12-08 17:53:16.532  3138  3138 I NfcService: Starting NFC service
+12-08 17:53:16.532  3138  3138 I NativeNfcManager: Loading C NFC Support
+12-08 17:53:16.536  3138  3138 D nativeloader: Load libnfc_nci_jni.so using class loader ns clns-shared-9 (caller=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk): ok
+12-08 17:53:16.536  3138  3138 I libnfc_nci: JNI_OnLoad: NFC Service: loading nci JNI
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - Parsing file '/etc/libnfc-nci.conf'
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NFC_DEBUG_ENABLED] = 0
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NFA_STORAGE] = "/data/nfc"
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [PRESERVE_STORAGE] = 0x01
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [POLLING_TECH_MASK] = 0x0F
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [UICC_LISTEN_TECH_MASK] = 0x07
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NFA_MAX_EE_SUPPORTED] = 0x02
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [AID_FOR_EMPTY_SELECT] = {08:A0:00:00:01:51:00:00:00}
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [AID_MATCHING_MODE] = 0x01
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NCI_RESET_TYPE] = 0x00
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [PRESENCE_CHECK_RETRY_COUNT] = 0
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [EUICC_MEP_MODE] = 0x03
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NFCEE_EVENT_RF_DISCOVERY_OPTION] = 0x00
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [OPTIMIZE_ROUTING_TABLE_UPDATE] = 0x00
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [NFA_EE_ROUTE_DEBOUNCE_TIMER] = 0x01
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [KOVIO_PRESENCE_CHECK_TYPE] = 0x00
+12-08 17:53:16.536  3138  3138 I libnfc_nci: ConfigFile - [RECOVERY_OPTION] = 1
+12-08 17:53:16.536  3138  3138 I libnfc_nci: NfcAdaptation:440
+12-08 17:53:16.536  3138  3138 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: INfc::getService()
+12-08 17:53:16.537   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.2::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:16.537   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.1::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:16.537   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.0::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:16.543   323  3158 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:17.168   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:17.174   323  3159 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:17.541  3138  3157 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:17.547   323  3160 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:18.172   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:18.177   323  3161 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:18.547  3138  3157 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:18.552   323  3162 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:18.705   709  1375 E WifiDataStall: Ignore this poll. newStats: null txLinkSpeedMbps: 2 rxLinkSpeedMbps: 2 rssi: -50 connectionCapabilities: com.android.server.wifi.WifiNative$ConnectionCapabilities@85be09f
+12-08 17:53:18.706   709  1375 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-08 17:53:18.707   709  1375 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-08 17:53:18.707   709  1375 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-08 17:53:18.711   709  1381 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-08 17:53:18.711   709  1381 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-08 17:53:18.712  3408  6291 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+12-08 17:53:18.718 26680  2433 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-08 17:53:18.719 26680  2433 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-08 17:53:18.721   709  1381 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-08 17:53:18.724 26680 29817 I NearbyMediums: Wifi changed new SSID: "AndroidWifi"
+12-08 17:53:18.724 26680 29817 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-08 17:53:19.176   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:19.181   323  3163 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:19.220 26680 29817 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-08 17:53:19.265  3164  3164 I android.hardware.uwb: uwb_default_hal: UWB HAL starting up
+12-08 17:53:19.268  3164  3164 E android.hardware.uwb: uwb_default_hal: panicked at hardware/interfaces/uwb/aidl/default/src/uwb_chip.rs:56:14:
+12-08 17:53:19.268  3164  3164 E android.hardware.uwb: failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }
+12-08 17:53:19.268  3164  3164 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3164 (android.hardwar), pid 3164 (android.hardwar)
+12-08 17:53:19.284  3173  3173 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-08 17:53:19.284   391   391 I tombstoned: received crash request for pid 3164
+12-08 17:53:19.286  3173  3173 I crash_dump64: performing dump of process 3164 (target tid = 3164)
+12-08 17:53:19.294  3173  3173 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-08 17:53:19.294  3173  3173 F DEBUG   : Build fingerprint: 'google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.015/16516427:user/dev-keys'
+12-08 17:53:19.294  3173  3173 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-08 17:53:19.294  3173  3173 F DEBUG   : Revision: '0'
+12-08 17:53:19.294  3173  3173 F DEBUG   : ABI: 'x86_64'
+12-08 17:53:19.294  3173  3173 F DEBUG   : Timestamp: 2026-12-08 17:53:19.286630700+0300
+12-08 17:53:19.294  3173  3173 F DEBUG   : Process uptime: 1s
+12-08 17:53:19.294  3173  3173 F DEBUG   : Page size: 16384 bytes
+12-08 17:53:19.294  3173  3173 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.uwb-service
+12-08 17:53:19.294  3173  3173 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.uwb-service /dev/uwb0
+12-08 17:53:19.294  3173  3173 F DEBUG   : pid: 3164, ppid: 1, tid: 3164, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.uwb-service <<<
+12-08 17:53:19.294  3173  3173 F DEBUG   : uid: 1083
+12-08 17:53:19.294  3173  3173 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-08 17:53:19.294  3173  3173 F DEBUG   : Abort message: 'failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }'
+12-08 17:53:19.294  3173  3173 F DEBUG   :
+12-08 17:53:19.294  3173  3173 F DEBUG   :     rax 0000000000000000  rbx 0000000000000c5c  rcx 00007d49598f306d  rdx 0000000000000006
+12-08 17:53:19.294  3173  3173 F DEBUG   :     r8  00007ff28359ae90  r9  00007ff28359ae90  r10 00007ff28359ac50  r11 0000000000000207
+12-08 17:53:19.294  3173  3173 F DEBUG   :     r12 0000000000000000  r13 00007ff28359adf0  r14 0000000000000c5c  r15 00007ff28359ac50
+12-08 17:53:19.294  3173  3173 F DEBUG   :     rdi 0000000000000c5c  rsi 0000000000000c5c
+12-08 17:53:19.294  3173  3173 F DEBUG   :     rbp 00007ff28359ad00  rsp 00007ff28359ac50  rip 00007d49598f306d  err 0000000000000000
+12-08 17:53:19.294  3173  3173 F DEBUG   :
+12-08 17:53:19.294  3173  3173 F DEBUG   : 18 total frames
+12-08 17:53:19.294  3173  3173 F DEBUG   : backtrace:
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #00 pc 000000000005b06d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #01 pc 000000000003ed09  /vendor/bin/hw/android.hardware.uwb-service (std::sys::pal::unix::abort_internal+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #02 pc 000000000003c488  /vendor/bin/hw/android.hardware.uwb-service (std::process::abort+8) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #03 pc 0000000000038e89  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_abort+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #04 pc 000000000002d262  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_start_panic+18) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #05 pc 0000000000038e79  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_panic+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #06 pc 000000000003c72f  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_with_hook+260) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #07 pc 0000000000038516  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_handler::{closure#0}+70) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #08 pc 0000000000038eab  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_begin_unwind+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #09 pc 00000000000253db  /vendor/bin/hw/android.hardware.uwb-service (core::panicking::panic_fmt+43) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #10 pc 0000000000025261  /vendor/bin/hw/android.hardware.uwb-service (core::result::unwrap_failed+81) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #11 pc 00000000000641af  /vendor/bin/hw/android.hardware.uwb-service (<uwb_default_hal::uwb_chip::UwbChip>::new::{closure#0}+7999) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #12 pc 000000000006865a  /vendor/bin/hw/android.hardware.uwb-service (<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>, <uwb_default_hal::uwb::Uwb>::from_chips<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>>::{closure#0}> as core::iter::traits::iterator::Iterator>::next+3434) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #13 pc 0000000000065c77  /vendor/bin/hw/android.hardware.uwb-service (uwb_default_hal::main+791) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #14 pc 00000000000619fb  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #15 pc 000000000003bce6  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start_internal+534) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #16 pc 000000000006b193  /vendor/bin/hw/android.hardware.uwb-service (main+51) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:19.294  3173  3173 F DEBUG   :       #17 pc 00000000000c3cd0  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+112) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:19.294  3173  3173 F DEBUG   :
+12-08 17:53:19.294  3173  3173 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-08 17:53:19.294  3173  3173 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-08 17:53:19.296   709  1534 W NativeCrashListener: Couldn't find ProcessRecord for pid 3164
+12-08 17:53:19.297   391   391 E tombstoned: Tombstone written to: tombstone_08
+12-08 17:53:19.297   709   925 E NativeTombstoneManager: Tombstone's UID (1083) not an app, ignoring
+12-08 17:53:19.349  3177  3177 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-08 17:53:19.349  3177  3177 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-08 17:53:19.538  3138  3138 E libnfc_nci: Timeout waiting for NFC AIDL service (future).
+12-08 17:53:19.538  3138  3138 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: Failed to retrieve the NFC AIDL!
+12-08 17:53:19.538  3138  3138 E libnfc_nci: Exit current process to recover.
+12-08 17:53:19.549   489   489 I Zygote  : Process 3138 exited cleanly (0)
+12-08 17:53:19.550   709  1606 I ActivityManager: Process com.google.android.nfc (pid 3138) has died: pers PER
+12-08 17:53:19.550   709  1606 W ActivityManager: Re-adding persistent process ProcessRecord{d6a306b 3138:com.google.android.nfc/1027}
+12-08 17:53:19.550   709  1606 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f807ab23 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-08 17:53:19.551   709   757 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_3138
+12-08 17:53:19.560   489   489 D Zygote  : Forked child process 3179
+12-08 17:53:19.561   709   756 I ActivityManager: Start proc 3179:com.google.android.nfc/1027 for restart com.google.android.nfc
+12-08 17:53:19.565  3179  3179 I libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1027/pid_3179
+12-08 17:53:19.580  3179  3179 I Zygote  : Process 3179 created for com.google.android.nfc
+12-08 17:53:19.581  3179  3179 I gle.android.nfc: Using generational CollectorTypeCMC GC.
+12-08 17:53:19.581  3179  3179 W gle.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-08 17:53:19.581  3179  3179 W gle.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-08 17:53:19.588  3179  3179 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 17:53:19.601  3179  3179 D CompatChangeReporter: Compat change id reported: 333566037; UID 1027; state: ENABLED
+12-08 17:53:19.605  3179  3179 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk. target_sdk_version=37, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015:/system/lib64:/system_ext/lib64
+12-08 17:53:19.606  3179  3179 D nativeloader: InitApexLibraries:
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_appsearch: libappsearchservice.so:libicing_anywhere.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_art: libartservice.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so:libnfc_rust_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_profiling: libanomaly_detector_service_jni.so
+12-08 17:53:19.606  3179  3179 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice
+12-08 17:53:19.611  3179  3179 D ActivityThread: Set OS env TMPDIR to /data/user_de/0/com.google.android.nfc/cache
+12-08 17:53:19.613  3179  3179 V GraphicsEnvironment: Currently set values for:
+12-08 17:53:19.613  3179  3179 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 17:53:19.613  3179  3179 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 17:53:19.613  3179  3179 V GraphicsEnvironment: com.google.android.nfc is not listed in per-application setting
+12-08 17:53:19.613  3179  3179 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-08 17:53:19.614  3179  3179 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 17:53:19.617  3179  3179 D CompatChangeReporter: Compat change id reported: 407952621; UID 1027; state: ENABLED
+12-08 17:53:19.617  3179  3179 D CompatChangeReporter: Compat change id reported: 419020719; UID 1027; state: ENABLED
+12-08 17:53:19.641  3179  3179 I RegisteredComponentCache: generateComponentsList: New Components =>
+12-08 17:53:19.641  3179  3179 I RegisteredComponentCache: ComponentInfo: ResolveInfo{265c1aa com.google.android.tag/com.android.apps.tag.TagViewer m=0x108000 userHandle=UserHandle{0}}, techs: android.nfc.tech.Ndef,
+12-08 17:53:19.641  3179  3179 I RegisteredComponentCache: generateComponentsList: Removed Components =>
+12-08 17:53:19.642  3179  3190 D CompatChangeReporter: Compat change id reported: 458413887; UID 1027; state: ENABLED
+12-08 17:53:19.648  3179  3191 I NfcEventLog: readListFromLogFile: No NFC events found in log file
+12-08 17:53:19.654  3179  3179 I NfcService: Starting NFC service
+12-08 17:53:19.655  3179  3179 I NativeNfcManager: Loading C NFC Support
+12-08 17:53:19.660  3179  3179 D nativeloader: Load libnfc_nci_jni.so using class loader ns clns-shared-9 (caller=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk): ok
+12-08 17:53:19.660  3179  3179 I libnfc_nci: JNI_OnLoad: NFC Service: loading nci JNI
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - Parsing file '/etc/libnfc-nci.conf'
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NFC_DEBUG_ENABLED] = 0
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NFA_STORAGE] = "/data/nfc"
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [PRESERVE_STORAGE] = 0x01
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [POLLING_TECH_MASK] = 0x0F
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [UICC_LISTEN_TECH_MASK] = 0x07
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NFA_MAX_EE_SUPPORTED] = 0x02
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [AID_FOR_EMPTY_SELECT] = {08:A0:00:00:01:51:00:00:00}
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [AID_MATCHING_MODE] = 0x01
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NCI_RESET_TYPE] = 0x00
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [PRESENCE_CHECK_RETRY_COUNT] = 0
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [EUICC_MEP_MODE] = 0x03
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NFCEE_EVENT_RF_DISCOVERY_OPTION] = 0x00
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [OPTIMIZE_ROUTING_TABLE_UPDATE] = 0x00
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [NFA_EE_ROUTE_DEBOUNCE_TIMER] = 0x01
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [KOVIO_PRESENCE_CHECK_TYPE] = 0x00
+12-08 17:53:19.661  3179  3179 I libnfc_nci: ConfigFile - [RECOVERY_OPTION] = 1
+12-08 17:53:19.661  3179  3179 I libnfc_nci: NfcAdaptation:440
+12-08 17:53:19.661  3179  3179 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: INfc::getService()
+12-08 17:53:19.661   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.2::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:19.662   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.1::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:19.663   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.0::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:19.669   323  3194 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:20.180   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:20.185   323  3195 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:20.667  3179  3192 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:20.672   323  3196 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:21.185   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:21.190   323  3197 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:21.670  3179  3192 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:21.676   323  3198 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:21.713   709  1375 E WifiDataStall: Ignore this poll. newStats: null txLinkSpeedMbps: 2 rxLinkSpeedMbps: 2 rssi: -50 connectionCapabilities: com.android.server.wifi.WifiNative$ConnectionCapabilities@85be09f
+12-08 17:53:21.713   709  1375 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-08 17:53:21.714   709  1375 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-08 17:53:21.714   709  1375 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-08 17:53:22.190   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:22.196   323  3199 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:22.665  3179  3179 E libnfc_nci: Timeout waiting for NFC AIDL service (future).
+12-08 17:53:22.665  3179  3179 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: Failed to retrieve the NFC AIDL!
+12-08 17:53:22.665  3179  3179 E libnfc_nci: Exit current process to recover.
+12-08 17:53:22.674   709  1606 I ActivityManager: Process com.google.android.nfc (pid 3179) has died: pers PER
+12-08 17:53:22.674   709  1606 W ActivityManager: Re-adding persistent process ProcessRecord{d6a306b 3179:com.google.android.nfc/1027}
+12-08 17:53:22.674   709  1606 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@f807ab23 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-08 17:53:22.674   489   489 I Zygote  : Process 3179 exited cleanly (0)
+12-08 17:53:22.674   709   757 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_3179
+12-08 17:53:22.681   489   489 D Zygote  : Forked child process 3200
+12-08 17:53:22.682   709   756 I ActivityManager: Start proc 3200:com.google.android.nfc/1027 for restart com.google.android.nfc
+12-08 17:53:22.692  3200  3200 I libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1027/pid_3200
+12-08 17:53:22.729  3200  3200 I Zygote  : Process 3200 created for com.google.android.nfc
+12-08 17:53:22.729  3200  3200 I gle.android.nfc: Using generational CollectorTypeCMC GC.
+12-08 17:53:22.730  3200  3200 W gle.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-08 17:53:22.730  3200  3200 W gle.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-08 17:53:22.737  3200  3200 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 17:53:22.748  3200  3200 D CompatChangeReporter: Compat change id reported: 333566037; UID 1027; state: ENABLED
+12-08 17:53:22.752  3200  3200 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk. target_sdk_version=37, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015:/system/lib64:/system_ext/lib64
+12-08 17:53:22.753  3200  3200 D nativeloader: InitApexLibraries:
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_appsearch: libappsearchservice.so:libicing_anywhere.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_art: libartservice.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so:libnfc_rust_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_profiling: libanomaly_detector_service_jni.so
+12-08 17:53:22.753  3200  3200 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice
+12-08 17:53:22.756  3200  3200 D ActivityThread: Set OS env TMPDIR to /data/user_de/0/com.google.android.nfc/cache
+12-08 17:53:22.757  3200  3200 V GraphicsEnvironment: Currently set values for:
+12-08 17:53:22.757  3200  3200 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 17:53:22.757  3200  3200 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 17:53:22.757  3200  3200 V GraphicsEnvironment: com.google.android.nfc is not listed in per-application setting
+12-08 17:53:22.757  3200  3200 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-08 17:53:22.758  3200  3200 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 17:53:22.759  3200  3200 D CompatChangeReporter: Compat change id reported: 407952621; UID 1027; state: ENABLED
+12-08 17:53:22.760  3200  3200 D CompatChangeReporter: Compat change id reported: 419020719; UID 1027; state: ENABLED
+12-08 17:53:22.783  3200  3200 I RegisteredComponentCache: generateComponentsList: New Components =>
+12-08 17:53:22.784  3200  3200 I RegisteredComponentCache: ComponentInfo: ResolveInfo{265c1aa com.google.android.tag/com.android.apps.tag.TagViewer m=0x108000 userHandle=UserHandle{0}}, techs: android.nfc.tech.Ndef,
+12-08 17:53:22.784  3200  3200 I RegisteredComponentCache: generateComponentsList: Removed Components =>
+12-08 17:53:22.785  3200  3211 D CompatChangeReporter: Compat change id reported: 458413887; UID 1027; state: ENABLED
+12-08 17:53:22.790  3200  3212 I NfcEventLog: readListFromLogFile: No NFC events found in log file
+12-08 17:53:22.796  3200  3200 I NfcService: Starting NFC service
+12-08 17:53:22.796  3200  3200 I NativeNfcManager: Loading C NFC Support
+12-08 17:53:22.801  3200  3200 D nativeloader: Load libnfc_nci_jni.so using class loader ns clns-shared-9 (caller=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@CP41.260831.015/NfcNciApexGoogle.apk): ok
+12-08 17:53:22.801  3200  3200 I libnfc_nci: JNI_OnLoad: NFC Service: loading nci JNI
+12-08 17:53:22.801  3200  3200 I libnfc_nci: ConfigFile - Parsing file '/etc/libnfc-nci.conf'
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NFC_DEBUG_ENABLED] = 0
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NFA_STORAGE] = "/data/nfc"
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [PRESERVE_STORAGE] = 0x01
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [POLLING_TECH_MASK] = 0x0F
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [UICC_LISTEN_TECH_MASK] = 0x07
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NFA_MAX_EE_SUPPORTED] = 0x02
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [AID_FOR_EMPTY_SELECT] = {08:A0:00:00:01:51:00:00:00}
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [AID_MATCHING_MODE] = 0x01
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NCI_RESET_TYPE] = 0x00
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [PRESENCE_CHECK_RETRY_COUNT] = 0
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [EUICC_MEP_MODE] = 0x03
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NFCEE_EVENT_RF_DISCOVERY_OPTION] = 0x00
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [OPTIMIZE_ROUTING_TABLE_UPDATE] = 0x00
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [NFA_EE_ROUTE_DEBOUNCE_TIMER] = 0x01
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [KOVIO_PRESENCE_CHECK_TYPE] = 0x00
+12-08 17:53:22.802  3200  3200 I libnfc_nci: ConfigFile - [RECOVERY_OPTION] = 1
+12-08 17:53:22.802  3200  3200 I libnfc_nci: NfcAdaptation:440
+12-08 17:53:22.802  3200  3200 I libnfc_nci: NfcAdaptation::InitializeHalDeviceContext: INfc::getService()
+12-08 17:53:22.803   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.2::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:22.803   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.1::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:22.804   324   324 I hwservicemanager: getTransport: Cannot find entry android.hardware.nfc@1.0::INfc/default in either framework or device VINTF manifest.
+12-08 17:53:22.812   323  3214 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:23.194   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:23.201   323  3215 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:23.811  3200  3213 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.nfc.INfc/default (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-08 17:53:23.816   323  3216 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.nfc.INfc/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:24.199   709  2292 W libbinder.ServiceManagerCppClient: Waited one second for android.hardware.uwb.IUwb/default (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-08 17:53:24.204   323  3217 W libc    : Unable to set property "ctl.interface_start" to "aidl/android.hardware.uwb.IUwb/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+12-08 17:53:24.216  2480  2480 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package com.google.android.gms'
+12-08 17:53:24.287  3224  3224 I android.hardware.uwb: uwb_default_hal: UWB HAL starting up
+12-08 17:53:24.291  3224  3224 E android.hardware.uwb: uwb_default_hal: panicked at hardware/interfaces/uwb/aidl/default/src/uwb_chip.rs:56:14:
+12-08 17:53:24.291  3224  3224 E android.hardware.uwb: failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }
+12-08 17:53:24.292  3224  3224 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3224 (android.hardwar), pid 3224 (android.hardwar)
+12-08 17:53:24.322  3240  3240 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-08 17:53:24.323   391   391 I tombstoned: received crash request for pid 3224
+12-08 17:53:24.327  3240  3240 I crash_dump64: performing dump of process 3224 (target tid = 3224)
+12-08 17:53:24.345  3240  3240 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-08 17:53:24.346  3240  3240 F DEBUG   : Build fingerprint: 'google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.015/16516427:user/dev-keys'
+12-08 17:53:24.346  3240  3240 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-08 17:53:24.346  3240  3240 F DEBUG   : Revision: '0'
+12-08 17:53:24.346  3240  3240 F DEBUG   : ABI: 'x86_64'
+12-08 17:53:24.346  3240  3240 F DEBUG   : Timestamp: 2026-12-08 17:53:24.328300600+0300
+12-08 17:53:24.346  3240  3240 F DEBUG   : Process uptime: 1s
+12-08 17:53:24.346  3240  3240 F DEBUG   : Page size: 16384 bytes
+12-08 17:53:24.346  3240  3240 F DEBUG   : Executable: /vendor/bin/hw/android.hardware.uwb-service
+12-08 17:53:24.346  3240  3240 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.uwb-service /dev/uwb0
+12-08 17:53:24.346  3240  3240 F DEBUG   : pid: 3224, ppid: 1, tid: 3224, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.uwb-service <<<
+12-08 17:53:24.346  3240  3240 F DEBUG   : uid: 1083
+12-08 17:53:24.346  3240  3240 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-08 17:53:24.346  3240  3240 F DEBUG   : Abort message: 'failed to open the serial device: Os { code: 6, kind: Uncategorized, message: "No such device or address" }'
+12-08 17:53:24.346  3240  3240 F DEBUG   :
+12-08 17:53:24.346  3240  3240 F DEBUG   :     rax 0000000000000000  rbx 0000000000000c98  rcx 000079d90a27706d  rdx 0000000000000006
+12-08 17:53:24.346  3240  3240 F DEBUG   :     r8  00007ff90fa58a60  r9  00007ff90fa58a60  r10 00007ff90fa58820  r11 0000000000000207
+12-08 17:53:24.346  3240  3240 F DEBUG   :     r12 0000000000000000  r13 00007ff90fa589c0  r14 0000000000000c98  r15 00007ff90fa58820
+12-08 17:53:24.346  3240  3240 F DEBUG   :     rdi 0000000000000c98  rsi 0000000000000c98
+12-08 17:53:24.346  3240  3240 F DEBUG   :     rbp 00007ff90fa588d0  rsp 00007ff90fa58820  rip 000079d90a27706d  err 0000000000000000
+12-08 17:53:24.346  3240  3240 F DEBUG   :
+12-08 17:53:24.346  3240  3240 F DEBUG   : 18 total frames
+12-08 17:53:24.346  3240  3240 F DEBUG   : backtrace:
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #00 pc 000000000005b06d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #01 pc 000000000003ed09  /vendor/bin/hw/android.hardware.uwb-service (std::sys::pal::unix::abort_internal+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #02 pc 000000000003c488  /vendor/bin/hw/android.hardware.uwb-service (std::process::abort+8) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #03 pc 0000000000038e89  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_abort+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #04 pc 000000000002d262  /vendor/bin/hw/android.hardware.uwb-service (__rustc::__rust_start_panic+18) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #05 pc 0000000000038e79  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_panic+9) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #06 pc 000000000003c72f  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_with_hook+260) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #07 pc 0000000000038516  /vendor/bin/hw/android.hardware.uwb-service (std::panicking::panic_handler::{closure#0}+70) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #08 pc 0000000000038eab  /vendor/bin/hw/android.hardware.uwb-service (__rustc::rust_begin_unwind+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #09 pc 00000000000253db  /vendor/bin/hw/android.hardware.uwb-service (core::panicking::panic_fmt+43) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #10 pc 0000000000025261  /vendor/bin/hw/android.hardware.uwb-service (core::result::unwrap_failed+81) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #11 pc 00000000000641af  /vendor/bin/hw/android.hardware.uwb-service (<uwb_default_hal::uwb_chip::UwbChip>::new::{closure#0}+7999) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #12 pc 000000000006865a  /vendor/bin/hw/android.hardware.uwb-service (<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>, <uwb_default_hal::uwb::Uwb>::from_chips<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::iter::adapters::skip::Skip<std::env::Args>>, uwb_default_hal::main::{closure#1}>>::{closure#0}> as core::iter::traits::iterator::Iterator>::next+3434) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #13 pc 0000000000065c77  /vendor/bin/hw/android.hardware.uwb-service (uwb_default_hal::main+791) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #14 pc 00000000000619fb  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}+27) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #15 pc 000000000003bce6  /vendor/bin/hw/android.hardware.uwb-service (std::rt::lang_start_internal+534) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #16 pc 000000000006b193  /vendor/bin/hw/android.hardware.uwb-service (main+51) (BuildId: f642cf4c4132d6c77da09278ad2b1190)
+12-08 17:53:24.346  3240  3240 F DEBUG   :       #17 pc 00000000000c3cd0  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+112) (BuildId: a22f4ef369369f1114fac7c57b71e9af)
+12-08 17:53:24.346  3240  3240 F DEBUG   :
+12-08 17:53:24.346  3240  3240 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-08 17:53:24.346  3240  3240 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-08 17:53:24.348   709  1534 W NativeCrashListener: Couldn't find ProcessRecord for pid 3224
+12-08 17:53:24.352   391   391 E tombstoned: Tombstone written to: tombstone_09
+12-08 17:53:24.353   709   925 E NativeTombstoneManager: Tombstone's UID (1083) not an app, ignoring
+12-08 17:53:24.421  3244  3244 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-08 17:53:24.421  3244  3244 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-08 17:53:24.444  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.444  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.446  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.448  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-08 17:53:24.448  3232 28616 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+12-08 17:53:24.451  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.453  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.455  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.457  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.459  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.460  3232 28616 I artd    : GetBestInfo: dm (/data/app/~~5QQw4UIPPS-l9XZlWXe-Gg==/com.google.android.gms-qSGVG5kRgBXG829i3iMCJQ==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.463  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000012/dl-Appsearch.optional_264633100800.apk has no usable artifacts
+12-08 17:53:24.465  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000010/dl-PlayCloudSearch.optional_263237100000.apk has no usable artifacts
+12-08 17:53:24.468  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-MlkitBarcodeUi.optional_263237100800.apk has no usable artifacts
+12-08 17:53:24.469  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-08 17:53:24.470  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000019/dl-MlkitBarcodeUi.optional_264633100800.apk has no usable artifacts
+12-08 17:53:24.471  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-08 17:53:24.474  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-MlkitOcrCommon.optional_263237100800.apk has no usable artifacts
+12-08 17:53:24.475  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-08 17:53:24.477  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000016/dl-PlayCloudSearch.optional_264633100000.apk has no usable artifacts
+12-08 17:53:24.478  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-IdentityCredentialsPlatform.optional_264633100800.apk has no usable artifacts
+12-08 17:53:24.480  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-VisionOcr.optional_263237100000.apk has no usable artifacts
+12-08 17:53:24.482  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-Appsearch.optional_263237100800.apk has no usable artifacts
+12-08 17:53:24.486  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000d/dl-IdentityCredentialsPlatform.optional_263237100800.apk has no usable artifacts
+12-08 17:53:24.487  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000009/dl-TfliteDynamiteDynamite.integ_260580502100800.apk has no usable artifacts
+12-08 17:53:24.489  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-VisionOcr.optional_264633100000.apk has no usable artifacts
+12-08 17:53:24.491  3232 28616 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-08 17:53:24.492  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-08 17:53:24.493  3232 28616 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000001a/dl-Games.optional_264633100000.apk has no usable artifacts
+12-08 17:53:24.693  1701  1945 E SatelliteController: isSatelliteEnabled: mIsSatelliteEnabled=null
+12-08 17:53:24.693  1701  1945 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-08 17:53:24.693  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-08 17:53:24.693  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.693  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.693  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:24.694  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.694  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:24.694  1701  1945 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-08 17:53:24.694  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-08 17:53:24.694  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.694  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.694  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-08 17:53:24.695  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.695  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-08 17:53:24.695  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.695  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.695  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:24.696  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.696  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:24.696  1701  1945 D SatelliteController: isInSatelliteModeForCarrierRoaming: subId=1, connectType=0, result=false
+12-08 17:53:24.696  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-08 17:53:24.696  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.696  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.696  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:24.696  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.697  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:24.697  1701  1945 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-08 17:53:24.697  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-08 17:53:24.697  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.697  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.697  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-08 17:53:24.697  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.697  1701  1945 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-08 17:53:24.697  1701  1945 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-08 17:53:24.697  1701  1945 V SatelliteController: satelliteConfigParser is not ready
+12-08 17:53:24.697  1701  1945 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-08 17:53:24.697  1701  1945 D SatelliteController: getConfigForSubId: subId= 1, config= PersistableBundle[{satellite_esos_supported_bool=false, satellite_connection_hysteresis_sec_int=180, satellite_supported_disaster_plmn_string_array=[], regional_satellite_earfcn_bundle=PersistableBundle[{}], satellite_entitlement_supported_bool=true, satellite_supported_emergency_plmn_string_array=[], satellite_configs_per_plmn_bundle=PersistableBundle[{}], satellite_sos_max_datagram_size_bytes_int=255, satellite_supported_msg_apps_string_array=[com.google.android.apps.messaging], satellite_connected_notification_throttle_millis_int=604800000, override_satellite_as_unconstrained_bool=false, satellite_display_name_string=, satellite_roaming_p2p_sms_inactivity_timeout_sec_int=180, satellite_roaming_turn_off_session_for_emergency_call_bool=true, emergency_messaging_supported_bool=true, carrier_roaming_satellite_emergency_messaging_provider_per_country_bundle=PersistableBundle[{}], satellite_data_support_mode_int=0, carrier_roaming_ntn_connect_type_int=0, satellite_attach_supported_bool=false, carrier_roaming_satellite_emergency_messaging_redirection_destination_string=911, satellite_nidd_apn_name_string=, carrier_supported_satellite_services_per_provider_bundle=PersistableBundle[{310830=[2, 3, 6]}], satellite_roaming_esos_inactivity_timeout_sec_int=300, carrier_supported_satellite_notification_hysteresis_sec_int=180, carrier_config_applied_bool=true, carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int=2, carrier_roaming_satellite_default_services_int_array=[2, 3, 6], imsserviceentitlement.entitlement_server_url_string=https://ts43.eas3.msg.t-mobile.com/google?, emergency_call_to_satellite_t911_handover_timeout_millis_int=30000, satellite_roaming_p2p_sms_supported_bool=false, carrier_config_version_string=, satellite_roaming_screen_off_inactivity_timeout_sec_int=30}]
+12-08 17:53:24.697  1701  1945 D SatelliteController: isSatelliteSupportedViaCarrier: using CarrierConfig for subId=1, isAttachSupported=false
+12-08 17:53:24.697  1701  1945 D SatelliteController: isInSatelliteModeForCarrierRoaming: subId=1, connectType=0, result=false
+12-08 17:53:24.716   709  1375 E WifiDataStall: Ignore this poll. newStats: null txLinkSpeedMbps: 2 rxLinkSpeedMbps: 2 rssi: -50 connectionCapabilities: com.android.server.wifi.WifiNative$ConnectionCapabilities@85be09f
+12-08 17:53:24.717   709  1375 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-08 17:53:24.717   709  1375 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-08 17:53:24.717   709  1375 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-08 17:53:24.739  2480  2480 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500''
